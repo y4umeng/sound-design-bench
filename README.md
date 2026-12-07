@@ -94,3 +94,27 @@ Verified via Harbor `0.28.0` separate-verifier sandboxes (`schema_version = "1.4
 | `t2_02_doppler_siren` | Tier 2 | Hard | 0.7626 | 0.0000 | 0.8918 |
 | **Mean** | — | — | **0.9046** | **0.0000** | **0.8569** (`$0.56` total) |
 
+## Results Website
+
+A static, Pure Data–styled results site lives in [`site/`](site/) and is deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main` that touches `results/`, `site/`, `tasks/` or the builder. The landing page has an overview and the leaderboard. Each model page plays the target and rendered clips, compares waveforms and spectrograms, breaks down the five metrics, and runs the agent's `submission.pd` live in the browser through [libpd-wasm](https://github.com/hyrfilm/libpd-wasm). That in-browser render is sample-identical to the verifier's `rendered.wav`.
+
+**Adding a run:** commit one folder per model + reasoning level:
+
+```
+results/<slug>/summary.json                 # model, provider, agent, reasoning_effort, mean_reward, total_cost_usd, tasks[...]
+results/<slug>/<task_id>/submission.pd
+results/<slug>/<task_id>/rendered.wav
+results/<slug>/<task_id>/reward.json
+```
+
+Add an optional `"display_name"` to `summary.json` to override the generated pretty name.
+
+**Local preview:**
+
+```bash
+python3 scripts/build_site.py --out _site      # stdlib only; copies site/ + audio, writes data/results.json
+python3 -m http.server -d _site 8000
+node --test site/tests/*.test.mjs              # Pd parser tests
+```
+
+One-time setup: in the repo settings, go to **Settings → Pages → Source** and choose **GitHub Actions**.
