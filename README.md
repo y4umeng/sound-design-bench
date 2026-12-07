@@ -82,15 +82,19 @@ uv run ruff check src tests
 
 ## Baseline Results (v1 — 6 Tasks)
 
-Verified via Harbor `0.28.0` separate-verifier sandboxes (`schema_version = "1.4"`):
+Verified via Harbor `0.28.0` separate-verifier sandboxes (`schema_version = "1.4"`, `terminus-2` over OpenRouter). Submitted `.pd` patches, browser-playable 48 kHz stereo 16-bit PCM `rendered.wav` files, `reward.json`, and a combined manifest are published under [`results/`](results/leaderboard.json).
 
-| Task ID | Tier | Difficulty | Oracle | No-op | GPT-6.2 Sol (`low`, `terminus-2`) |
-|---------|------|------------|-------:|------:|----------------------------------:|
-| `t1_01_subtractive_pluck` | Tier 1 | Easy | 1.0000 | 0.0000 | 0.8508 |
-| `t1_02_fm_bell` | Tier 1 | Easy | 1.0000 | 0.0000 | 0.9929 |
-| `t1_03_808_kick` | Tier 1 | Medium | 0.9999 | 0.0000 | 0.9690 |
-| `t1_04_acid_bass_seq` | Tier 1 | Hard | 0.9998 | 0.0000 | 0.7018 |
-| `t2_01_ocean_waves` | Tier 2 | Medium | 0.6653 | 0.0000 | 0.7351 |
-| `t2_02_doppler_siren` | Tier 2 | Hard | 0.7626 | 0.0000 | 0.8918 |
-| **Mean** | — | — | **0.9046** | **0.0000** | **0.8569** (`$0.56` total) |
+| Task ID | Tier / Diff | Oracle | No-op | GPT-6.2 Sol (`low`) | GPT-6 Luna (`max`) | Gemini 4 Hydrogen (`low`, XML) | Claude Haiku 5.5 (`low`) |
+|---------|-------------|-------:|------:|--------------------:|-------------------:|-------------------------------:|-------------------------:|
+| `t1_01_subtractive_pluck` | T1 / Easy | 1.0000 | 0.0000 | 0.8508 | **0.8949** | 0.6214 | 0.8183 |
+| `t1_02_fm_bell` | T1 / Easy | 1.0000 | 0.0000 | **0.9929** | 0.9396 | 0.8799 | 0.5639 |
+| `t1_03_808_kick` | T1 / Med | 0.9999 | 0.0000 | **0.9690** | 0.9480 | 0.9394 | 0.8783 |
+| `t1_04_acid_bass_seq` | T1 / Hard | 0.9998 | 0.0000 | **0.7018** | 0.4464 | 0.3022 | 0.2730 |
+| `t2_01_ocean_waves` | T2 / Med | 0.6653 | 0.0000 | **0.7351** | 0.4896 | 0.4780 | 0.2024 |
+| `t2_02_doppler_siren` | T2 / Hard | 0.7626 | 0.0000 | **0.8918** | 0.6802 | 0.5401 | 0.3916 |
+| **Mean Reward** | — | **0.9046** | **0.0000** | **0.8569** | **0.7331** | **0.6268** | **0.5213** |
+| **Total API Cost** | — | — | — | `$0.56` | `$0.12` | `$1.10` | `$0.07` |
+
+> **Note on Gemini 4 Hydrogen:** With Harbor `terminus-2` over OpenRouter, pass `--ak parser_name=xml --ak temperature=1.0` (Gemini's native tool-call mode returns `MALFORMED_FUNCTION_CALL` under the default JSON prompt without declared tools).
+
 
