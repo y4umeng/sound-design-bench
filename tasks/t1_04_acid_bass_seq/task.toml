@@ -1,0 +1,65 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t1-04-acid-bass-seq"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "Recreate a 4-step resonant 303-style acid bass sequence with pitch glide, overdrive, and stereo ping-pong echo in Pure Data (pd-vanilla)."
+keywords = [
+    "303",
+    "acid",
+    "audio",
+    "puredata",
+    "resonant-filter",
+    "sequencer",
+    "sound-design",
+    "stereo-delay",
+    "tier-1",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "hard"
+tier = "tier-1"
+engine = "puredata"
+duration_sec = 3.0
+sample_rate = 48000
+tags = [
+    "303",
+    "acid",
+    "audio",
+    "puredata",
+    "resonant-filter",
+    "sequencer",
+    "sound-design",
+    "stereo-delay",
+    "tier-1",
+]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

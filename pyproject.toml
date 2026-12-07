@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sound-design-bench"
+version = "0.1.0"
+description = "Harbor-compatible benchmark evaluating AI coding agents on audio sound design and synthesis reverse engineering."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sound Design Bench Contributors" }]
+keywords = ["audio", "sound-design", "synthesis", "pure-data", "benchmark", "harbor", "agents"]
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "scipy>=1.12,<2.0",
+    "soundfile>=0.12,<1.0",
+    "pydantic>=2.7,<3.0",
+    "tomli-w>=1.0,<2.0",
+    "typer>=0.12,<1.0",
+    "rich>=13.7,<16.0",
+]
+
+[project.optional-dependencies]
+dsp = [
+    "librosa>=0.10,<1.0",
+    "matplotlib>=3.8,<4.0",
+    "pyloudnorm>=0.1.1,<1.0",
+]
+judge = [
+    "google-genai>=1.0,<2.0",
+]
+dev = [
+    "pytest>=8.0,<10.0",
+    "ruff>=0.6,<1.0",
+]
+
+[project.scripts]
+sdb-render = "sound_design_bench.cli:render_main"
+sdb-verify = "sound_design_bench.cli:verify_main"
+sdb-build-tasks = "sound_design_bench.cli:build_tasks_main"
+sdb-calibrate = "sound_design_bench.cli:calibrate_main"
+sdb-report = "sound_design_bench.cli:report_main"
+sdb-judge = "sound_design_bench.cli:judge_main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sound_design_bench"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/sound_design_bench/**",
+    "README.md",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]

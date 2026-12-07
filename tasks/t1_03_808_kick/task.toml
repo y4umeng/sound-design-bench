@@ -1,0 +1,65 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t1-03-808-kick"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "Recreate a punchy 808-style sub-bass kick drum with rapid exponential pitch drop, subtle transient click, and warm saturation in Pure Data (pd-vanilla)."
+keywords = [
+    "808",
+    "audio",
+    "kick",
+    "percussion",
+    "pitch-envelope",
+    "puredata",
+    "saturation",
+    "sound-design",
+    "tier-1",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "medium"
+tier = "tier-1"
+engine = "puredata"
+duration_sec = 1.5
+sample_rate = 48000
+tags = [
+    "808",
+    "audio",
+    "kick",
+    "percussion",
+    "pitch-envelope",
+    "puredata",
+    "saturation",
+    "sound-design",
+    "tier-1",
+]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

@@ -1,0 +1,15 @@
+id = "t1_02_fm_bell"
+title = "Inharmonic 2-Operator FM Metallic Bell"
+description = "Recreate a shimmering stereo inharmonic 2-operator FM metallic bell with decaying modulation index in Pure Data (pd-vanilla)."
+tier = "tier-1"
+difficulty = "easy"
+engine = "puredata"
+duration_sec = 3.0
+sample_rate = 48000
+target_source = "oracle"
+tags = ["fm", "bell", "inharmonic", "metallic", "stereo"]
+hints = [
+    "Measure the fundamental tone in the decaying tail to find the carrier frequency, then inspect the early strike sidebands for the carrier-to-modulator ratio.",
+    "Notice how upper sidebands decay faster than the carrier fundamental (decaying FM modulation index).",
+    "Inspect the stereo Mid/Side difference for subtle carrier detuning shimmer.",
+]

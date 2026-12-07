@@ -1,0 +1,16 @@
+{
+  "task_id": "t2_02_doppler_siren",
+  "engine": "puredata",
+  "tier": "tier-2",
+  "difficulty": "hard",
+  "duration_sec": 3.5,
+  "sample_rate": 48000,
+  "budget": {
+    "max_total_bytes": 65536,
+    "max_objects": 250,
+    "max_array_floats": 512,
+    "max_numeric_literals": 1024,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 8
+  }
+}
