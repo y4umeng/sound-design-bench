@@ -1,0 +1,12 @@
+{
+  "reward": 0.202393,
+  "mrstft_sim": 0.214468,
+  "mel_sim": 0.030988,
+  "env_sim": 0.315752,
+  "spectral_traj_sim": 0.042356,
+  "loudness_sim": 0.795558,
+  "valid_patch": 1,
+  "patch_bytes": 1189,
+  "patch_objects": 23,
+  "patch_array_floats": 0
+}
