@@ -35,7 +35,7 @@ class SeedTaskSpec(BaseModel):
     target_source: Literal["oracle", "generator", "file"] = "oracle"
     tags: list[str] = Field(default_factory=list)
     hints: list[str] = Field(default_factory=list)
-    agent_timeout_sec: float = 600.0
+    agent_timeout_sec: float = 1800.0
     verifier_timeout_sec: float = 120.0
     budget: PatchBudget = Field(default_factory=PatchBudget)
 
