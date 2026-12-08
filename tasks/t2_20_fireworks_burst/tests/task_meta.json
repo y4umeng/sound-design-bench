@@ -1,0 +1,27 @@
+{
+  "task_id": "t2_20_fireworks_burst",
+  "engine": "puredata",
+  "tier": "tier-2",
+  "difficulty": "hard",
+  "duration_sec": 3.5,
+  "sample_rate": 48000,
+  "target_source": "file",
+  "has_oracle": false,
+  "budget": {
+    "max_total_bytes": 131072,
+    "max_objects": 400,
+    "max_array_floats": 512,
+    "max_numeric_literals": 2048,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 12
+  },
+  "source": {
+    "repository": "karolpiczak/ESC-50",
+    "original_file": "audio/2-117615-A-48.wav",
+    "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-117615-A-48.wav",
+    "license": "CC0-1.0",
+    "author": "soundmary (Freesound #117615 via ESC-50)",
+    "trim_start_sec": 0.0,
+    "notes": "ESC-50 fireworks clip verified [CC0] in upstream LICENSE."
+  }
+}

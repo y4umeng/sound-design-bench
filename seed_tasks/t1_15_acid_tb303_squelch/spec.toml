@@ -1,0 +1,19 @@
+id = "t1_15_acid_tb303_squelch"
+title = "14-Step Accented & Slid Acid 303 Squelch"
+description = "Fast 14-step acid bass sequence with accented filter peaks, tied portamento slides, high-Q resonant squelch, asymmetric diode drive, stereo chorus, and echo."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "acid",
+    "303",
+    "sequencer",
+    "resonant-filter",
+    "distortion",
+    "stereo",
+]
+hints = []

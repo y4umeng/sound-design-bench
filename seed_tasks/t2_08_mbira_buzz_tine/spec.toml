@@ -1,0 +1,21 @@
+id = "t2_08_mbira_buzz_tine"
+title = "Zimbabwean Mbira Buzz-Tine Pluck"
+description = "Stereo plucked Zimbabwean Mbira dzaVadzimu A2 steel tine with sharp thumb-nail click, inharmonic metal mode decay, and rattling bottle-cap snare buzz."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.00
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "mbira", "plucked", "idiophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A2_4_50_100_rr2.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_A2_4_50_100_rr2.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 0.00
+notes = "Mbira dzaVadzimu A2 tine pluck with acoustic buzzer."

@@ -1,0 +1,19 @@
+id = "t1_25_alien_telemetry_swarm"
+title = "Layered Sci-Fi Alien Telemetry & Sonar Swarm"
+description = "Layered stereo sci-fi soundscape combining a pulsing sub-drone, quantized sample-and-hold stepped telemetry bursts, sweeping FM sonar pings, and stereo echo."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "sfx",
+    "sci-fi",
+    "sample-and-hold",
+    "fm",
+    "drone",
+    "stereo",
+]
+hints = []

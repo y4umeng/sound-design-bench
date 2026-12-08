@@ -1,0 +1,21 @@
+id = "t2_05_bowed_psaltery"
+title = "Bowed Psaltery Sustained D4"
+description = "Stereo rosin-bowed psaltery zither long bow on D4 with delicate bow-hair scratch, bright metallic string partials, and slow pressure swells."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "bowed", "psaltery", "chordophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_D4_Main_LongBow_rr1.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Psaltery%2C%20Bowed%20and%20Plucked/LongBow/BowedPsaltery_D4_Main_LongBow_rr1.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 0.00
+notes = "Long bow D4 main stereo pair."

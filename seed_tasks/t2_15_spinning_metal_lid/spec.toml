@@ -1,0 +1,21 @@
+id = "t2_15_spinning_metal_lid"
+title = "Spinning Metal Lid Wobble"
+description = "Found-sound recording of a metal lid spinning and wobbling on a hard surface (Euler's disk effect) with accelerating metallic clatter pitch and resonant ring."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["foley", "metal", "spin", "physical", "real-world"]
+hints = []
+
+[source]
+repository = "stargatedaw/stargate-sample-pack"
+original_file = "stargate-sample-pack/fugue-state-audio/found-sounds/lid-swirl.wav"
+url = "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/main/stargate-sample-pack/fugue-state-audio/found-sounds/lid-swirl.wav"
+license = "CC0-1.0"
+author = "Fugue State Audio (via stargate-sample-pack)"
+trim_start_sec = 0.00
+notes = "Found-sound spinning metal lid."

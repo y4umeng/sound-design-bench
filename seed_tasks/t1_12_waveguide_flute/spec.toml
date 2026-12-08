@@ -1,0 +1,18 @@
+id = "t1_12_waveguide_flute"
+title = "Expressive 3-Note Legato Waveguide Flute"
+description = "3-note legato physical-modeled flute combining breath turbulence jet, cubic nonlinear embouchure reflection, block-1 bore waveguide, chiff, vibrato, and hall tail."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "physical-modeling",
+    "waveguide",
+    "flute",
+    "vibrato",
+    "stereo",
+]
+hints = []

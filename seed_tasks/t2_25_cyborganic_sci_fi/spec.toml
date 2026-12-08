@@ -1,0 +1,21 @@
+id = "t2_25_cyborganic_sci_fi"
+title = "Cyborganic Evolving Texture"
+description = "Stereo studio sci-fi soundscape blending gritty vocal-like modulated resonances, metallic granular ripples, and dark undulating harmonic swells."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["sfx", "sci-fi", "texture", "modulated", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "stargatedaw/stargate-sample-pack"
+original_file = "stargate-sample-pack/fugue-state-audio/synth-fx/cyborganic.wav"
+url = "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/main/stargate-sample-pack/fugue-state-audio/synth-fx/cyborganic.wav"
+license = "CC0-1.0"
+author = "Fugue State Audio (via stargate-sample-pack)"
+trim_start_sec = 52.00
+notes = "3.5s active stereo excerpt starting at 52.0s."

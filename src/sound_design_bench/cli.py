@@ -150,6 +150,7 @@ def _build_tasks_cmd(
         NetworkProfile,
         typer.Option("--network-profile", help="Harbor network policy profile"),
     ] = NetworkProfile.PORTABLE,
+    clean: Annotated[bool, typer.Option("--clean", help="Remove stale task folders not in seed_dir")] = False,
 ) -> None:
     """Compile seed_tasks/ into Harbor schema_version 1.4 task bundles."""
     built = build_all_tasks(
@@ -158,6 +159,7 @@ def _build_tasks_cmd(
         agent_image=agent_image,
         verifier_image=verifier_image,
         network_profile=network_profile,
+        clean=clean,
     )
     for task_path in built:
         console.print(f"[green]Built[/green] {task_path}")
@@ -176,6 +178,8 @@ def _calibrate_cmd(
     seed_dir: Annotated[Path, typer.Option("--seed-dir", help="Seed tasks directory")] = Path("seed_tasks"),
     report_out: Annotated[Path | None, typer.Option("--report-out", help="Optional HTML listening report output")] = None,
     json_out: Annotated[Path | None, typer.Option("--json-out", help="Optional JSON summary output")] = None,
+    max_distractors: Annotated[int, typer.Option("--max-distractors", help="Stratified distractors per task (0 = all)")] = 12,
+    workers: Annotated[int, typer.Option("--workers", help="Parallel calibration worker processes")] = 4,
 ) -> None:
     """Run perturbation-ladder calibration checks across all benchmark tasks."""
     rows, all_ok = run_calibration(
@@ -183,6 +187,8 @@ def _calibrate_cmd(
         seed_dir=seed_dir,
         report_out=report_out,
         json_out=json_out,
+        max_distractors=max_distractors,
+        workers=workers,
     )
 
     table = Table(title="Sound Design Bench — Metric Calibration Ladder")
@@ -199,10 +205,11 @@ def _calibrate_cmd(
 
     for r in rows:
         status = "[green]PASS[/green]" if r.monotonic_ok else f"[red]FAIL[/red] ({'; '.join(r.notes)})"
+        oracle_str = f"{r.oracle_score:.3f}" if r.oracle_score is not None else "—"
         table.add_row(
             r.task_id,
             r.tier,
-            f"{r.oracle_score:.3f}",
+            oracle_str,
             f"{r.slight_perturb_score:.3f}",
             f"{r.moderate_perturb_score:.3f}",
             f"{r.heavy_perturb_score:.3f}",

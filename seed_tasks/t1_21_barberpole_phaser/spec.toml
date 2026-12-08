@@ -1,0 +1,18 @@
+id = "t1_21_barberpole_phaser"
+title = "Dual-Stage Quadrature Stereo Phaser Drone"
+description = "Harmonic sawtooth fifth drone processed through cascaded dual-stage stereo quadrature comb/notch phasers sweeping in opposite directions."
+tier = "tier-1"
+difficulty = "medium"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "phaser",
+    "drone",
+    "modulation-fx",
+    "comb-filter",
+    "stereo",
+]
+hints = []

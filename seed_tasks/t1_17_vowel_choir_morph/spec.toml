@@ -1,0 +1,18 @@
+id = "t1_17_vowel_choir_morph"
+title = "3-Voice Stereo Formant Choir Vowel Morph"
+description = "3-voice harmonic choir triad smoothly morphing across A-E-I-O vowel formants via parallel resonant vcf~ banks, staggered vibrato, and breath noise."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 4.0
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "formant",
+    "choir",
+    "vocal",
+    "polyphonic",
+    "stereo",
+]
+hints = []

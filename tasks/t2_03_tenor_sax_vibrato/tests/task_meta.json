@@ -1,0 +1,27 @@
+{
+  "task_id": "t2_03_tenor_sax_vibrato",
+  "engine": "puredata",
+  "tier": "tier-2",
+  "difficulty": "hard",
+  "duration_sec": 3.5,
+  "sample_rate": 48000,
+  "target_source": "file",
+  "has_oracle": false,
+  "budget": {
+    "max_total_bytes": 131072,
+    "max_objects": 400,
+    "max_array_floats": 512,
+    "max_numeric_literals": 2048,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 12
+  },
+  "source": {
+    "repository": "sgossner/VCSL",
+    "original_file": "Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_A#2_var4.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Vibrato/BrettTenor_Vib_Main_A%232_var4.wav",
+    "license": "CC0-1.0",
+    "author": "Versilian Studios LLC (VCSL)",
+    "trim_start_sec": 0.0,
+    "notes": "Tenor saxophone vibrato take, A#2."
+  }
+}

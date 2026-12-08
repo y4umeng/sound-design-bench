@@ -1,0 +1,21 @@
+id = "t2_24_cinematic_sub_drop"
+title = "Cinematic Sub-Bass Pitch Drop"
+description = "Heavy studio bass drop with punchy low-mid click transient sweeping smoothly down into rattling sub-harmonic rumble and resonant decay."
+tier = "tier-2"
+difficulty = "medium"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["sfx", "cinematic", "sub-bass", "drop", "real-world"]
+hints = []
+
+[source]
+repository = "wyzowl/sfx-kit"
+original_file = "sounds/booms-and-bass/bass-sub-drop-long.wav"
+url = "https://raw.githubusercontent.com/wyzowl/sfx-kit/main/sounds/booms-and-bass/bass-sub-drop-long.wav"
+license = "CC0-1.0"
+author = "Wyzowl SFX Kit"
+trim_start_sec = 0.00
+notes = "Long cinematic sub-bass drop."

@@ -1,0 +1,18 @@
+id = "t1_09_karplus_harp_arp"
+title = "6-Note Karplus-Strong Plucked Harp Arpeggio"
+description = "6-note stereo Em9 plucked harp arpeggio synthesized with sample-accurate block-1 Karplus-Strong waveguides, soundboard resonance, and spatial string spread."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "physical-modeling",
+    "karplus-strong",
+    "harp",
+    "arpeggio",
+    "stereo",
+]
+hints = []

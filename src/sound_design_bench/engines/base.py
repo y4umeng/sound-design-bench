@@ -11,12 +11,12 @@ from pydantic import BaseModel, Field
 class PatchBudget(BaseModel):
     """Static complexity and anti-smuggling limits enforced on submissions."""
 
-    max_total_bytes: int = Field(default=65_536, ge=1)
-    max_objects: int = Field(default=250, ge=1)
+    max_total_bytes: int = Field(default=131_072, ge=1)
+    max_objects: int = Field(default=400, ge=1)
     max_array_floats: int = Field(default=512, ge=0)
-    max_numeric_literals: int = Field(default=1_024, ge=0)
+    max_numeric_literals: int = Field(default=2_048, ge=0)
     max_array_total_samples: int = Field(default=262_144, ge=0)
-    max_subpatch_files: int = Field(default=8, ge=0)
+    max_subpatch_files: int = Field(default=12, ge=0)
 
 
 class ValidationResult(BaseModel):

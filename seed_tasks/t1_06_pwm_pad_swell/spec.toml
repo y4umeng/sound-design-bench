@@ -1,0 +1,19 @@
+id = "t1_06_pwm_pad_swell"
+title = "4-Voice Minor-9th PWM Analog Pad Swell"
+description = "Lush 4-voice minor-9th pulse-width-modulated analog synth pad with independent per-voice PWM LFO rates, filter swell, and stereo BBD chorus."
+tier = "tier-1"
+difficulty = "medium"
+engine = "puredata"
+duration_sec = 4.0
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "subtractive",
+    "pwm",
+    "pad",
+    "polyphonic",
+    "chorus",
+    "stereo",
+]
+hints = []

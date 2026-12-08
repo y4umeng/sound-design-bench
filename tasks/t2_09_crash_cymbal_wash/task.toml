@@ -1,0 +1,67 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t2-09-crash-cymbal-wash"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "Wide stereo 17-inch bronze crash cymbal stick strike with explosive transient splatter, dense metallic inharmonic partials, and long sizzling shimmer decay."
+keywords = [
+    "acoustic",
+    "audio",
+    "cymbal",
+    "metal",
+    "percussion",
+    "puredata",
+    "real-world",
+    "sound-design",
+    "stereo",
+    "tier-2",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "hard"
+tier = "tier-2"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+tags = [
+    "acoustic",
+    "audio",
+    "cymbal",
+    "metal",
+    "percussion",
+    "puredata",
+    "real-world",
+    "sound-design",
+    "stereo",
+    "tier-2",
+]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

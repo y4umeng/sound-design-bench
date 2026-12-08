@@ -1,0 +1,18 @@
+id = "t1_14_dub_techno_chord"
+title = "Berlin Dub Techno Chord Stab & Tape Echo"
+description = "Resonant minor-7th chord stab feeding a pitch-drifting tape-style stereo ping-pong delay with progressive bandpass feedback saturation and noise haze."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 4.0
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "dub",
+    "chord",
+    "tape-delay",
+    "modulation",
+    "stereo",
+]
+hints = []

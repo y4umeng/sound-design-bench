@@ -1,0 +1,19 @@
+id = "t1_01_fm_epiano_chord"
+title = "Polyphonic 4-Voice FM Electric Piano Progression"
+description = "4-voice polyphonic 2-chord DX7-style FM electric piano progression with tine attack modulation, stereo suitcase autopan tremolo, and BBD chorus."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "fm",
+    "polyphonic",
+    "electric-piano",
+    "chorus",
+    "autopan",
+    "stereo",
+]
+hints = []

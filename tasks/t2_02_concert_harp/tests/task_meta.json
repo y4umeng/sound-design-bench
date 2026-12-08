@@ -1,0 +1,27 @@
+{
+  "task_id": "t2_02_concert_harp",
+  "engine": "puredata",
+  "tier": "tier-2",
+  "difficulty": "hard",
+  "duration_sec": 3.5,
+  "sample_rate": 48000,
+  "target_source": "file",
+  "has_oracle": false,
+  "budget": {
+    "max_total_bytes": 131072,
+    "max_objects": 400,
+    "max_array_floats": 512,
+    "max_numeric_literals": 2048,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 12
+  },
+  "source": {
+    "repository": "sgossner/VCSL",
+    "original_file": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_f1.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_A2_f1.wav",
+    "license": "CC0-1.0",
+    "author": "Versilian Studios LLC (VCSL)",
+    "trim_start_sec": 0.0,
+    "notes": "Concert harp A2 forte recording."
+  }
+}

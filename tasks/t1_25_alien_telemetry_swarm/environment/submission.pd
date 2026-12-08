@@ -1,0 +1,9 @@
+#N canvas 0 50 520 320 12;
+#X obj 40 30 inlet;
+#X text 110 30 <- Receives a single bang at t = 0 once DSP starts;
+#X obj 40 120 sig~ 0;
+#X obj 40 240 outlet~;
+#X obj 160 240 outlet~;
+#X text 240 240 <- Stereo audio outputs (Left, Right);
+#X connect 2 0 3 0;
+#X connect 2 0 4 0;

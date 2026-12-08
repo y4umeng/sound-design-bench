@@ -1,0 +1,65 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t2-13-glass-shatter"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "Real-world glass breakage impulse followed by a chaotic cascade of high-frequency tinkling shards bouncing and settling across a hard surface."
+keywords = [
+    "audio",
+    "foley",
+    "glass",
+    "puredata",
+    "real-world",
+    "shatter",
+    "sound-design",
+    "tier-2",
+    "transient",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "hard"
+tier = "tier-2"
+engine = "puredata"
+duration_sec = 2.5
+sample_rate = 48000
+tags = [
+    "audio",
+    "foley",
+    "glass",
+    "puredata",
+    "real-world",
+    "shatter",
+    "sound-design",
+    "tier-2",
+    "transient",
+]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

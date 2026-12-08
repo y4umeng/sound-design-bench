@@ -1,0 +1,130 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "provider": "openrouter",
+  "agent": "terminus-2",
+  "reasoning_effort": "low",
+  "mean_reward": 0.521254,
+  "total_cost_usd": 0.066748,
+  "tasks": [
+    {
+      "task_id": "t1_01_subtractive_pluck",
+      "target_wav": "tasks/t1_01_subtractive_pluck/environment/target.wav",
+      "rendered_wav": "results/claude-haiku-5.5-low/t1_01_subtractive_pluck/rendered.wav",
+      "submission_pd": "results/claude-haiku-5.5-low/t1_01_subtractive_pluck/submission.pd",
+      "rewards": {
+        "reward": 0.818266,
+        "mrstft_sim": 0.844701,
+        "mel_sim": 0.715837,
+        "env_sim": 0.902663,
+        "spectral_traj_sim": 0.726356,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 539,
+        "patch_objects": 10,
+        "patch_array_floats": 0
+      },
+      "turns": 15,
+      "cost_usd": 0.009759
+    },
+    {
+      "task_id": "t1_02_fm_bell",
+      "target_wav": "tasks/t1_02_fm_bell/environment/target.wav",
+      "rendered_wav": "results/claude-haiku-5.5-low/t1_02_fm_bell/rendered.wav",
+      "submission_pd": "results/claude-haiku-5.5-low/t1_02_fm_bell/submission.pd",
+      "rewards": {
+        "reward": 0.563899,
+        "mrstft_sim": 0.562768,
+        "mel_sim": 0.510045,
+        "env_sim": 0.632714,
+        "spectral_traj_sim": 0.487659,
+        "loudness_sim": 0.73214,
+        "valid_patch": 1,
+        "patch_bytes": 710,
+        "patch_objects": 13,
+        "patch_array_floats": 0
+      },
+      "turns": 14,
+      "cost_usd": 0.009555
+    },
+    {
+      "task_id": "t1_03_808_kick",
+      "target_wav": "tasks/t1_03_808_kick/environment/target.wav",
+      "rendered_wav": "results/claude-haiku-5.5-low/t1_03_808_kick/rendered.wav",
+      "submission_pd": "results/claude-haiku-5.5-low/t1_03_808_kick/submission.pd",
+      "rewards": {
+        "reward": 0.878335,
+        "mrstft_sim": 0.841409,
+        "mel_sim": 0.893718,
+        "env_sim": 0.896077,
+        "spectral_traj_sim": 0.870898,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 551,
+        "patch_objects": 10,
+        "patch_array_floats": 0
+      },
+      "turns": 8,
+      "cost_usd": 0.005489
+    },
+    {
+      "task_id": "t1_04_acid_bass_seq",
+      "target_wav": "tasks/t1_04_acid_bass_seq/environment/target.wav",
+      "rendered_wav": "results/claude-haiku-5.5-low/t1_04_acid_bass_seq/rendered.wav",
+      "submission_pd": "results/claude-haiku-5.5-low/t1_04_acid_bass_seq/submission.pd",
+      "rewards": {
+        "reward": 0.272991,
+        "mrstft_sim": 0.402933,
+        "mel_sim": 0.046432,
+        "env_sim": 0.365657,
+        "spectral_traj_sim": 0.101913,
+        "loudness_sim": 0.463727,
+        "valid_patch": 1,
+        "patch_bytes": 1460,
+        "patch_objects": 25,
+        "patch_array_floats": 0
+      },
+      "turns": 12,
+      "cost_usd": 0.018798
+    },
+    {
+      "task_id": "t2_01_ocean_waves",
+      "target_wav": "tasks/t2_01_ocean_waves/environment/target.wav",
+      "rendered_wav": "results/claude-haiku-5.5-low/t2_01_ocean_waves/rendered.wav",
+      "submission_pd": "results/claude-haiku-5.5-low/t2_01_ocean_waves/submission.pd",
+      "rewards": {
+        "reward": 0.202393,
+        "mrstft_sim": 0.214468,
+        "mel_sim": 0.030988,
+        "env_sim": 0.315752,
+        "spectral_traj_sim": 0.042356,
+        "loudness_sim": 0.795558,
+        "valid_patch": 1,
+        "patch_bytes": 1189,
+        "patch_objects": 23,
+        "patch_array_floats": 0
+      },
+      "turns": 9,
+      "cost_usd": 0.006697
+    },
+    {
+      "task_id": "t2_02_doppler_siren",
+      "target_wav": "tasks/t2_02_doppler_siren/environment/target.wav",
+      "rendered_wav": "results/claude-haiku-5.5-low/t2_02_doppler_siren/rendered.wav",
+      "submission_pd": "results/claude-haiku-5.5-low/t2_02_doppler_siren/submission.pd",
+      "rewards": {
+        "reward": 0.391638,
+        "mrstft_sim": 0.433906,
+        "mel_sim": 0.204757,
+        "env_sim": 0.266444,
+        "spectral_traj_sim": 0.538613,
+        "loudness_sim": 0.967179,
+        "valid_patch": 1,
+        "patch_bytes": 323,
+        "patch_objects": 8,
+        "patch_array_floats": 0
+      },
+      "turns": 20,
+      "cost_usd": 0.01645
+    }
+  ]
+}

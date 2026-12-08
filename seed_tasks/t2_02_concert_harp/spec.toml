@@ -1,0 +1,21 @@
+id = "t2_02_concert_harp"
+title = "Concert Harp Plucked Sustain"
+description = "Stereo acoustic concert harp A2 forte finger pluck with crisp gut-string transient, warm body resonance, and slowly beating sympathetic overtones."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "harp", "plucked", "chordophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_f1.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_A2_f1.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 0.00
+notes = "Concert harp A2 forte recording."

@@ -1,0 +1,65 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t1-08-hard-sync-lead"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "Expressive 4-note hard-sync synth lead using master/slave phase wrapping, decaying sync ratio envelopes, vibrato, overdrive, and stereo ping-pong delay."
+keywords = [
+    "audio",
+    "hard-sync",
+    "lead",
+    "melody",
+    "puredata",
+    "sound-design",
+    "stereo-delay",
+    "tier-1",
+    "vibrato",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "hard"
+tier = "tier-1"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+tags = [
+    "audio",
+    "hard-sync",
+    "lead",
+    "melody",
+    "puredata",
+    "sound-design",
+    "stereo-delay",
+    "tier-1",
+    "vibrato",
+]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

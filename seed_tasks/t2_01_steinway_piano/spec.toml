@@ -1,0 +1,21 @@
+id = "t2_01_steinway_piano"
+title = "Steinway B Grand Piano Sustain"
+description = "Close-miked stereo acoustic Steinway B grand piano C3 forte sustain with felt hammer attack, stretched harmonic inharmonicity, and sympathetic soundboard bloom."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "piano", "chordophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C3_vl3_rr1.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano%2C%20Steinway%20B/Sus/JHPiano_Sus_Close_C3_vl3_rr1.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 0.00
+notes = "Close stereo pair, C3 velocity layer 3."

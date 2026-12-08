@@ -1,0 +1,67 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t2-12-bowed-vibraphone"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "Stereo contrabass-bowed aluminum vibraphone bar D4 swelling slowly from delicate rosin friction into a pure, hovering glassy tone."
+keywords = [
+    "acoustic",
+    "audio",
+    "bowed",
+    "idiophone",
+    "puredata",
+    "real-world",
+    "sound-design",
+    "stereo",
+    "tier-2",
+    "vibraphone",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "medium"
+tier = "tier-2"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+tags = [
+    "acoustic",
+    "audio",
+    "bowed",
+    "idiophone",
+    "puredata",
+    "real-world",
+    "sound-design",
+    "stereo",
+    "tier-2",
+    "vibraphone",
+]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

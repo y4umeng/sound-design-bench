@@ -1,0 +1,21 @@
+id = "t2_20_fireworks_burst"
+title = "Fireworks Explosion & Crackle"
+description = "Outdoor pyrotechnic recording capturing a booming aerial shell detonation followed by scattered sparkling crackles and echoing low-end tail."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["foley", "fireworks", "explosion", "crackle", "real-world"]
+hints = []
+
+[source]
+repository = "karolpiczak/ESC-50"
+original_file = "audio/2-117615-A-48.wav"
+url = "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-117615-A-48.wav"
+license = "CC0-1.0"
+author = "soundmary (Freesound #117615 via ESC-50)"
+trim_start_sec = 0.00
+notes = "ESC-50 fireworks clip verified [CC0] in upstream LICENSE."

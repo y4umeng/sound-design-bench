@@ -1,0 +1,21 @@
+id = "t2_18_songbird_trill"
+title = "Song Thrush Melodic Call"
+description = "Outdoor field recording of a song thrush delivering crisp, frequency-modulated syrinx chirps and whistled trills against quiet forest air."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["nature", "bioacoustic", "bird", "chirp", "real-world"]
+hints = []
+
+[source]
+repository = "karolpiczak/ESC-50"
+original_file = "audio/2-122616-A-14.wav"
+url = "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-122616-A-14.wav"
+license = "CC0-1.0"
+author = "urupin (Freesound #122616 via ESC-50)"
+trim_start_sec = 0.00
+notes = "ESC-50 chirping_birds clip verified [CC0] in upstream LICENSE."

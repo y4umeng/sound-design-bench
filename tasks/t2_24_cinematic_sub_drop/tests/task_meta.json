@@ -1,0 +1,27 @@
+{
+  "task_id": "t2_24_cinematic_sub_drop",
+  "engine": "puredata",
+  "tier": "tier-2",
+  "difficulty": "medium",
+  "duration_sec": 3.5,
+  "sample_rate": 48000,
+  "target_source": "file",
+  "has_oracle": false,
+  "budget": {
+    "max_total_bytes": 131072,
+    "max_objects": 400,
+    "max_array_floats": 512,
+    "max_numeric_literals": 2048,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 12
+  },
+  "source": {
+    "repository": "wyzowl/sfx-kit",
+    "original_file": "sounds/booms-and-bass/bass-sub-drop-long.wav",
+    "url": "https://raw.githubusercontent.com/wyzowl/sfx-kit/main/sounds/booms-and-bass/bass-sub-drop-long.wav",
+    "license": "CC0-1.0",
+    "author": "Wyzowl SFX Kit",
+    "trim_start_sec": 0.0,
+    "notes": "Long cinematic sub-bass drop."
+  }
+}

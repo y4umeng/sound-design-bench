@@ -1,0 +1,19 @@
+id = "t1_13_electro_drum_groove"
+title = "Swung 128 BPM Synthesized Electro Drum Groove"
+description = "Multi-instrument electro drum loop featuring pitch-swept analog kick, tonal/noise snare, 6-oscillator 808-style metallic hi-hats, and stereo multi-slap claps."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "drums",
+    "groove",
+    "808",
+    "percussion",
+    "rhythm",
+    "stereo",
+]
+hints = []

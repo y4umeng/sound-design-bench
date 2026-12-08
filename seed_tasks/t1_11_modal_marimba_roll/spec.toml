@@ -1,0 +1,18 @@
+id = "t1_11_modal_marimba_roll"
+title = "Modal Synthesis Accelerating Marimba Roll"
+description = "Accelerating crescendo rosewood marimba roll resolving into a 2-note dyad via 4-mode parallel resonant bandpass filter banks and stereo room reflections."
+tier = "tier-1"
+difficulty = "medium"
+engine = "puredata"
+duration_sec = 3.0
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "modal",
+    "marimba",
+    "percussion",
+    "roll",
+    "stereo",
+]
+hints = []

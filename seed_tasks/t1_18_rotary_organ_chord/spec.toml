@@ -1,0 +1,19 @@
+id = "t1_18_rotary_organ_chord"
+title = "Drawbar Organ Chord with Accelerating Leslie Rotary"
+description = "6-drawbar additive organ chord with key-click transient and overdrive routed into an accelerating stereo Leslie speaker combining Doppler delay and AM."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 4.0
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "additive",
+    "organ",
+    "leslie",
+    "doppler",
+    "rotary",
+    "stereo",
+]
+hints = []
