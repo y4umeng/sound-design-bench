@@ -19,25 +19,61 @@ function rank(r) {
 
 function header() {
   const w = win(`${run.slug}.pd`, `~/sound-design-bench/results`);
+  const nT1 = data.tasks.filter((t) => t.tier === 'tier-1').length;
+  const nT2 = data.tasks.length - nT1;
+  let tierFilter = 'all';
   const tabs = h('div', { class: 'tabs' });
+  const tabEls = [];
   for (const t of data.tasks) {
     const res = run.results[t.id];
     const v = res?.rewards?.reward;
-    const b = obj([h('span', {}, t.short), h('span', { class: 'sc' }, v == null ? '—' : fmt.score(v))], {
+    const prefix = t.id.replace(/^(t\d)_(\d+)_.*/, '$1·$2');
+    const b = obj([h('span', { class: 'dim' }, prefix), h('span', {}, t.short), h('span', { class: 'sc' }, v == null ? '—' : fmt.score(v))], {
       href: modelHref(run, t.id),
       sel: t === task,
-      title: t.title,
+      title: `${t.title} (${t.tier}, ${t.difficulty})`,
     });
     b.dataset.task = t.id;
+    b.dataset.tier = t.tier;
     b.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       selectTask(t);
     });
+    tabEls.push(b);
     tabs.append(b);
   }
+  const tierBtns = new Map();
+  const applyTierFilter = (tf) => {
+    tierFilter = tf;
+    for (const [k, btn] of tierBtns) btn.classList.toggle('sel', k === tf);
+    for (const el of tabEls) {
+      el.classList.toggle('hide', tf !== 'all' && el.dataset.tier !== tf);
+    }
+  };
+  const tierBar = h(
+    'div',
+    { class: 'row filter-bar', style: { marginBottom: '8px' } },
+    h('span', { class: 'dim' }, 'tasks (← → to switch)'),
+    ...[
+      ['all', `all (${data.tasks.length})`],
+      ['tier-1', `tier-1 · pd (${nT1})`],
+      ['tier-2', `tier-2 · cc0 (${nT2})`],
+    ].map(([k, lbl]) => {
+      const btn = h('button', { type: 'button', class: `o ${k === tierFilter ? 'sel' : ''}`, onclick: () => applyTierFilter(k) }, lbl);
+      tierBtns.set(k, btn);
+      return btn;
+    }),
+  );
   slots.tabs = tabs;
   const others = data.runs.filter((r) => r !== run);
+  const subMeans =
+    run.tier1_mean_reward != null || run.tier2_mean_reward != null
+      ? [
+          h('dt', {}, 'tier-1 / tier-2'),
+          h('dd', {}, `${run.tier1_mean_reward != null ? fmt.score4(run.tier1_mean_reward) : '—'} (pd) · ${run.tier2_mean_reward != null ? fmt.score4(run.tier2_mean_reward) : '—'} (cc0)`),
+        ]
+      : [];
   w.body.append(
     h('div', { class: 'row', style: { gap: '16px', marginBottom: '14px' } }, obj(run.display_name, { big: true }), run.reasoning_effort ? obj(`reasoning ${run.reasoning_effort}`, { mid: true, noin: true }) : null),
     h(
@@ -48,6 +84,7 @@ function header() {
         { class: 'kv' },
         h('dt', {}, 'mean reward'),
         h('dd', {}, h('span', { class: 'row', style: { gap: '10px' } }, num(fmt.score4(run.mean_reward)), hsl(run.mean_reward), h('span', { class: 'dim' }, `rank ${rank(run)} of ${data.runs.length}`))),
+        ...subMeans,
         h('dt', {}, 'model'),
         h('dd', {}, run.model),
         h('dt', {}, 'agent'),
@@ -65,7 +102,7 @@ function header() {
         : h('span'),
     ),
     h('hr', { class: 'pd' }),
-    h('div', { class: 'row', style: { marginBottom: '6px' } }, h('span', { class: 'dim' }, 'tasks  (← → to switch)')),
+    tierBar,
     tabs,
   );
   return w.root;
@@ -132,8 +169,16 @@ function metricsBlock(res) {
 function taskWindow() {
   const res = run.results[task.id];
   const w = win(`${task.id}.pd`, `~/sound-design-bench/tasks/${task.id}`);
+  const prov = task.source
+    ? h(
+        'span',
+        { class: 'dim' },
+        `${task.source.license || 'CC0-1.0'} · ${task.source.author || task.source.repository} · `,
+        h('a', { href: task.source.url, target: '_blank', rel: 'noreferrer' }, task.source.repository),
+      )
+    : null;
   w.body.append(
-    h('div', { class: 'stack', style: { gap: '4px', marginBottom: '14px' } }, h('strong', {}, task.title), comment(task.description), h('span', { class: 'dim' }, `${task.tier} · ${task.difficulty} · ${fmt.sec(task.duration_sec)} · ${task.tags.join(' ')}`)),
+    h('div', { class: 'stack', style: { gap: '4px', marginBottom: '14px' } }, h('strong', {}, task.title), comment(task.description), h('span', { class: 'dim' }, `${task.tier} · ${task.difficulty} · ${fmt.sec(task.duration_sec)} · ${task.tags.join(' ')}`), prov),
   );
   if (!res) {
     w.body.append(comment('this run has no result for this task.', { cls: 'dim' }));
@@ -168,6 +213,14 @@ async function patchWindow() {
     return { root: h('div', {}, w.root) };
   }
   const source = await (await fetch(res.patch)).text();
+  const subpatches = {};
+  if (res.subpatches) {
+    await Promise.all(
+      Object.entries(res.subpatches).map(async ([name, url]) => {
+        subpatches[name] = await (await fetch(url)).text();
+      }),
+    );
+  }
 
   const harnessEl = h('div', { class: 'harness' });
   const scope = h('div', { class: 'graph scope' }, h('canvas'), h('span', { class: 'label' }, 'dac~'));
@@ -204,6 +257,7 @@ async function patchWindow() {
   live?.destroy();
   live = new LivePatch({
     source,
+    subpatches,
     durationSec: task.duration_sec,
     transportId: `live:${task.id}`,
     harnessEl,

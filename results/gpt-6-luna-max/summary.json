@@ -5,128 +5,1011 @@
   "agent": "terminus-2",
   "parser": "json",
   "reasoning_effort": "max",
-  "mean_reward": 0.733107,
-  "total_cost_usd": 0.119796,
+  "mean_reward": 0.557223,
+  "tier1_mean_reward": 0.532387,
+  "tier2_mean_reward": 0.58206,
+  "total_cost_usd": 1.516494,
+  "n_completed": 50,
   "tasks": [
     {
-      "task_id": "t1_01_subtractive_pluck",
-      "target_wav": "tasks/t1_01_subtractive_pluck/environment/target.wav",
-      "rendered_wav": "results/gpt-6-luna-max/t1_01_subtractive_pluck/rendered.wav",
-      "submission_pd": "results/gpt-6-luna-max/t1_01_subtractive_pluck/submission.pd",
+      "task_id": "t1_01_fm_epiano_chord",
+      "target_wav": "tasks/t1_01_fm_epiano_chord/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_01_fm_epiano_chord/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_01_fm_epiano_chord/submission.pd",
       "rewards": {
-        "reward": 0.894932,
-        "mrstft_sim": 0.90014,
-        "mel_sim": 0.790844,
-        "env_sim": 0.95292,
-        "spectral_traj_sim": 0.947967,
+        "reward": 0.779054,
+        "mrstft_sim": 0.713571,
+        "mel_sim": 0.68081,
+        "env_sim": 0.8741,
+        "spectral_traj_sim": 0.918949,
         "loudness_sim": 1.0,
         "valid_patch": 1,
-        "patch_bytes": 727,
-        "patch_objects": 13,
-        "patch_array_floats": 0
-      },
-      "turns": 32,
-      "cost_usd": 0.020196
-    },
-    {
-      "task_id": "t1_02_fm_bell",
-      "target_wav": "tasks/t1_02_fm_bell/environment/target.wav",
-      "rendered_wav": "results/gpt-6-luna-max/t1_02_fm_bell/rendered.wav",
-      "submission_pd": "results/gpt-6-luna-max/t1_02_fm_bell/submission.pd",
-      "rewards": {
-        "reward": 0.939557,
-        "mrstft_sim": 0.922277,
-        "mel_sim": 0.918219,
-        "env_sim": 0.995955,
-        "spectral_traj_sim": 0.919251,
-        "loudness_sim": 1.0,
-        "valid_patch": 1,
-        "patch_bytes": 1045,
-        "patch_objects": 20,
-        "patch_array_floats": 0
-      },
-      "turns": 16,
-      "cost_usd": 0.018274
-    },
-    {
-      "task_id": "t1_03_808_kick",
-      "target_wav": "tasks/t1_03_808_kick/environment/target.wav",
-      "rendered_wav": "results/gpt-6-luna-max/t1_03_808_kick/rendered.wav",
-      "submission_pd": "results/gpt-6-luna-max/t1_03_808_kick/submission.pd",
-      "rewards": {
-        "reward": 0.94801,
-        "mrstft_sim": 0.947901,
-        "mel_sim": 0.938418,
-        "env_sim": 0.958044,
-        "spectral_traj_sim": 0.926476,
-        "loudness_sim": 1.0,
-        "valid_patch": 1,
-        "patch_bytes": 1143,
-        "patch_objects": 18,
-        "patch_array_floats": 0
-      },
-      "turns": 33,
-      "cost_usd": 0.025017
-    },
-    {
-      "task_id": "t1_04_acid_bass_seq",
-      "target_wav": "tasks/t1_04_acid_bass_seq/environment/target.wav",
-      "rendered_wav": "results/gpt-6-luna-max/t1_04_acid_bass_seq/rendered.wav",
-      "submission_pd": "results/gpt-6-luna-max/t1_04_acid_bass_seq/submission.pd",
-      "rewards": {
-        "reward": 0.44641,
-        "mrstft_sim": 0.546366,
-        "mel_sim": 0.108582,
-        "env_sim": 0.693344,
-        "spectral_traj_sim": 0.232013,
-        "loudness_sim": 0.885981,
-        "valid_patch": 1,
-        "patch_bytes": 2491,
-        "patch_objects": 37,
-        "patch_array_floats": 0
-      },
-      "turns": 13,
-      "cost_usd": 0.018456
-    },
-    {
-      "task_id": "t2_01_ocean_waves",
-      "target_wav": "tasks/t2_01_ocean_waves/environment/target.wav",
-      "rendered_wav": "results/gpt-6-luna-max/t2_01_ocean_waves/rendered.wav",
-      "submission_pd": "results/gpt-6-luna-max/t2_01_ocean_waves/submission.pd",
-      "rewards": {
-        "reward": 0.489577,
-        "mrstft_sim": 0.284268,
-        "mel_sim": 0.521756,
-        "env_sim": 0.874364,
-        "spectral_traj_sim": 0.208753,
-        "loudness_sim": 1.0,
-        "valid_patch": 1,
-        "patch_bytes": 5138,
-        "patch_objects": 41,
-        "patch_array_floats": 0
-      },
-      "turns": 16,
-      "cost_usd": 0.020094
-    },
-    {
-      "task_id": "t2_02_doppler_siren",
-      "target_wav": "tasks/t2_02_doppler_siren/environment/target.wav",
-      "rendered_wav": "results/gpt-6-luna-max/t2_02_doppler_siren/rendered.wav",
-      "submission_pd": "results/gpt-6-luna-max/t2_02_doppler_siren/submission.pd",
-      "rewards": {
-        "reward": 0.680157,
-        "mrstft_sim": 0.649988,
-        "mel_sim": 0.378626,
-        "env_sim": 0.954365,
-        "spectral_traj_sim": 0.802494,
-        "loudness_sim": 1.0,
-        "valid_patch": 1,
-        "patch_bytes": 2272,
-        "patch_objects": 29,
+        "patch_bytes": 15868,
+        "patch_objects": 259,
         "patch_array_floats": 0
       },
       "turns": 15,
-      "cost_usd": 0.01776
+      "cost_usd": 0.026951
+    },
+    {
+      "task_id": "t1_02_fm_brass_fanfare",
+      "target_wav": "tasks/t1_02_fm_brass_fanfare/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_02_fm_brass_fanfare/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_02_fm_brass_fanfare/submission.pd",
+      "rewards": {
+        "reward": 0.596667,
+        "mrstft_sim": 0.595257,
+        "mel_sim": 0.430824,
+        "env_sim": 0.637657,
+        "spectral_traj_sim": 0.690616,
+        "loudness_sim": 0.957629,
+        "valid_patch": 1,
+        "patch_bytes": 10907,
+        "patch_objects": 211,
+        "patch_array_floats": 0
+      },
+      "turns": 36,
+      "cost_usd": 0.025789
+    },
+    {
+      "task_id": "t1_03_fm_gong_swell",
+      "target_wav": "tasks/t1_03_fm_gong_swell/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_03_fm_gong_swell/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_03_fm_gong_swell/submission.pd",
+      "rewards": {
+        "reward": 0.772846,
+        "mrstft_sim": 0.717334,
+        "mel_sim": 0.703201,
+        "env_sim": 0.913121,
+        "spectral_traj_sim": 0.754682,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 17643,
+        "patch_objects": 361,
+        "patch_array_floats": 0
+      },
+      "turns": 37,
+      "cost_usd": 0.023701
+    },
+    {
+      "task_id": "t1_04_fm_percussion_poly",
+      "target_wav": "tasks/t1_04_fm_percussion_poly/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_04_fm_percussion_poly/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_04_fm_percussion_poly/submission.pd",
+      "rewards": {
+        "reward": 0.465729,
+        "mrstft_sim": 0.525206,
+        "mel_sim": 0.264876,
+        "env_sim": 0.56831,
+        "spectral_traj_sim": 0.267995,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 19590,
+        "patch_objects": 332,
+        "patch_array_floats": 0
+      },
+      "turns": 33,
+      "cost_usd": 0.033277
+    },
+    {
+      "task_id": "t1_05_reese_bass_morph",
+      "target_wav": "tasks/t1_05_reese_bass_morph/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_05_reese_bass_morph/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_05_reese_bass_morph/submission.pd",
+      "rewards": {
+        "reward": 0.668464,
+        "mrstft_sim": 0.629213,
+        "mel_sim": 0.635118,
+        "env_sim": 0.662998,
+        "spectral_traj_sim": 0.695344,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 3306,
+        "patch_objects": 59,
+        "patch_array_floats": 0
+      },
+      "turns": 42,
+      "cost_usd": 0.038321
+    },
+    {
+      "task_id": "t1_06_pwm_pad_swell",
+      "target_wav": "tasks/t1_06_pwm_pad_swell/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_06_pwm_pad_swell/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_06_pwm_pad_swell/submission.pd",
+      "rewards": {
+        "reward": 0.446362,
+        "mrstft_sim": 0.304576,
+        "mel_sim": 0.350194,
+        "env_sim": 0.873208,
+        "spectral_traj_sim": 0.14697,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 3437,
+        "patch_objects": 64,
+        "patch_array_floats": 0
+      },
+      "turns": 26,
+      "cost_usd": 0.017348
+    },
+    {
+      "task_id": "t1_07_westcoast_wavefold",
+      "target_wav": "tasks/t1_07_westcoast_wavefold/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_07_westcoast_wavefold/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_07_westcoast_wavefold/submission.pd",
+      "rewards": {
+        "reward": 0.528239,
+        "mrstft_sim": 0.545199,
+        "mel_sim": 0.303544,
+        "env_sim": 0.545779,
+        "spectral_traj_sim": 0.664554,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 5350,
+        "patch_objects": 64,
+        "patch_array_floats": 0
+      },
+      "turns": 34,
+      "cost_usd": 0.025616
+    },
+    {
+      "task_id": "t1_08_hard_sync_lead",
+      "target_wav": "tasks/t1_08_hard_sync_lead/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_08_hard_sync_lead/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_08_hard_sync_lead/submission.pd",
+      "rewards": {
+        "reward": 0.50316,
+        "mrstft_sim": 0.334173,
+        "mel_sim": 0.465602,
+        "env_sim": 0.768498,
+        "spectral_traj_sim": 0.438808,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 1495,
+        "patch_objects": 16,
+        "patch_array_floats": 0
+      },
+      "turns": 44,
+      "cost_usd": 0.037521
+    },
+    {
+      "task_id": "t1_09_karplus_harp_arp",
+      "target_wav": "tasks/t1_09_karplus_harp_arp/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_09_karplus_harp_arp/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_09_karplus_harp_arp/submission.pd",
+      "rewards": {
+        "reward": 0.608561,
+        "mrstft_sim": 0.514255,
+        "mel_sim": 0.481828,
+        "env_sim": 0.836152,
+        "spectral_traj_sim": 0.611163,
+        "loudness_sim": 0.993352,
+        "valid_patch": 1,
+        "patch_bytes": 21936,
+        "patch_objects": 376,
+        "patch_array_floats": 0
+      },
+      "turns": 46,
+      "cost_usd": 0.040924
+    },
+    {
+      "task_id": "t1_10_karplus_sitar_drone",
+      "target_wav": "tasks/t1_10_karplus_sitar_drone/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_10_karplus_sitar_drone/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_10_karplus_sitar_drone/submission.pd",
+      "rewards": {
+        "reward": 0.538561,
+        "mrstft_sim": 0.532983,
+        "mel_sim": 0.378779,
+        "env_sim": 0.62154,
+        "spectral_traj_sim": 0.527173,
+        "loudness_sim": 0.985,
+        "valid_patch": 1,
+        "patch_bytes": 13627,
+        "patch_objects": 266,
+        "patch_array_floats": 0
+      },
+      "turns": 21,
+      "cost_usd": 0.020133
+    },
+    {
+      "task_id": "t1_11_modal_marimba_roll",
+      "target_wav": "tasks/t1_11_modal_marimba_roll/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_11_modal_marimba_roll/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_11_modal_marimba_roll/submission.pd",
+      "rewards": {
+        "reward": 0.412525,
+        "mrstft_sim": 0.478213,
+        "mel_sim": 0.237375,
+        "env_sim": 0.439735,
+        "spectral_traj_sim": 0.231205,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 5478,
+        "patch_objects": 91,
+        "patch_array_floats": 0
+      },
+      "turns": 20,
+      "cost_usd": 0.015691
+    },
+    {
+      "task_id": "t1_12_waveguide_flute",
+      "target_wav": "tasks/t1_12_waveguide_flute/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_12_waveguide_flute/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_12_waveguide_flute/submission.pd",
+      "rewards": {
+        "reward": 0.612702,
+        "mrstft_sim": 0.56943,
+        "mel_sim": 0.370165,
+        "env_sim": 0.869551,
+        "spectral_traj_sim": 0.648673,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 3711,
+        "patch_objects": 58,
+        "patch_array_floats": 0
+      },
+      "turns": 28,
+      "cost_usd": 0.024554
+    },
+    {
+      "task_id": "t1_13_electro_drum_groove",
+      "target_wav": "tasks/t1_13_electro_drum_groove/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_13_electro_drum_groove/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_13_electro_drum_groove/submission.pd",
+      "rewards": {
+        "reward": 0.410915,
+        "mrstft_sim": 0.376216,
+        "mel_sim": 0.229173,
+        "env_sim": 0.665587,
+        "spectral_traj_sim": 0.201947,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 3110,
+        "patch_objects": 48,
+        "patch_array_floats": 0
+      },
+      "turns": 44,
+      "cost_usd": 0.046888
+    },
+    {
+      "task_id": "t1_14_dub_techno_chord",
+      "target_wav": "tasks/t1_14_dub_techno_chord/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_14_dub_techno_chord/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_14_dub_techno_chord/submission.pd",
+      "rewards": {
+        "reward": 0.322672,
+        "mrstft_sim": 0.311588,
+        "mel_sim": 0.124153,
+        "env_sim": 0.515334,
+        "spectral_traj_sim": 0.1253,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 6287,
+        "patch_objects": 122,
+        "patch_array_floats": 0
+      },
+      "turns": 32,
+      "cost_usd": 0.026859
+    },
+    {
+      "task_id": "t1_15_acid_tb303_squelch",
+      "target_wav": "tasks/t1_15_acid_tb303_squelch/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_15_acid_tb303_squelch/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_15_acid_tb303_squelch/submission.pd",
+      "rewards": {
+        "reward": 0.507001,
+        "mrstft_sim": 0.479217,
+        "mel_sim": 0.464885,
+        "env_sim": 0.495706,
+        "spectral_traj_sim": 0.445028,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 5270,
+        "patch_objects": 38,
+        "patch_array_floats": 0
+      },
+      "turns": 32,
+      "cost_usd": 0.029516
+    },
+    {
+      "task_id": "t1_16_idm_glitch_perc",
+      "target_wav": "tasks/t1_16_idm_glitch_perc/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_16_idm_glitch_perc/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_16_idm_glitch_perc/submission.pd",
+      "rewards": {
+        "reward": 0.423632,
+        "mrstft_sim": 0.365088,
+        "mel_sim": 0.347789,
+        "env_sim": 0.666317,
+        "spectral_traj_sim": 0.184933,
+        "loudness_sim": 0.827606,
+        "valid_patch": 1,
+        "patch_bytes": 9084,
+        "patch_objects": 158,
+        "patch_array_floats": 0
+      },
+      "turns": 50,
+      "cost_usd": 0.036339
+    },
+    {
+      "task_id": "t1_17_vowel_choir_morph",
+      "target_wav": "tasks/t1_17_vowel_choir_morph/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_17_vowel_choir_morph/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_17_vowel_choir_morph/submission.pd",
+      "rewards": {
+        "reward": 0.553252,
+        "mrstft_sim": 0.360733,
+        "mel_sim": 0.59128,
+        "env_sim": 0.835721,
+        "spectral_traj_sim": 0.420316,
+        "loudness_sim": 0.974711,
+        "valid_patch": 1,
+        "patch_bytes": 2709,
+        "patch_objects": 36,
+        "patch_array_floats": 0
+      },
+      "turns": 62,
+      "cost_usd": 0.058017
+    },
+    {
+      "task_id": "t1_18_rotary_organ_chord",
+      "target_wav": "tasks/t1_18_rotary_organ_chord/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_18_rotary_organ_chord/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_18_rotary_organ_chord/submission.pd",
+      "rewards": {
+        "reward": 0.807753,
+        "mrstft_sim": 0.741202,
+        "mel_sim": 0.759723,
+        "env_sim": 0.863878,
+        "spectral_traj_sim": 0.923157,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 5068,
+        "patch_objects": 107,
+        "patch_array_floats": 0
+      },
+      "turns": 27,
+      "cost_usd": 0.019081
+    },
+    {
+      "task_id": "t1_19_shepard_risset_gliss",
+      "target_wav": "tasks/t1_19_shepard_risset_gliss/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_19_shepard_risset_gliss/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_19_shepard_risset_gliss/submission.pd",
+      "rewards": {
+        "reward": 0.65082,
+        "mrstft_sim": 0.662623,
+        "mel_sim": 0.29682,
+        "env_sim": 0.978074,
+        "spectral_traj_sim": 0.657941,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 1306,
+        "patch_objects": 24,
+        "patch_array_floats": 0
+      },
+      "turns": 26,
+      "cost_usd": 0.025859
+    },
+    {
+      "task_id": "t1_20_shimmer_reverb_pluck",
+      "target_wav": "tasks/t1_20_shimmer_reverb_pluck/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_20_shimmer_reverb_pluck/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_20_shimmer_reverb_pluck/submission.pd",
+      "rewards": {
+        "reward": 0.522118,
+        "mrstft_sim": 0.533077,
+        "mel_sim": 0.281502,
+        "env_sim": 0.735228,
+        "spectral_traj_sim": 0.411865,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 5471,
+        "patch_objects": 104,
+        "patch_array_floats": 0
+      },
+      "turns": 87,
+      "cost_usd": 0.086433
+    },
+    {
+      "task_id": "t1_21_barberpole_phaser",
+      "target_wav": "tasks/t1_21_barberpole_phaser/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_21_barberpole_phaser/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_21_barberpole_phaser/submission.pd",
+      "rewards": {
+        "reward": 0.524836,
+        "mrstft_sim": 0.493301,
+        "mel_sim": 0.356135,
+        "env_sim": 0.796684,
+        "spectral_traj_sim": 0.311489,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 17206,
+        "patch_objects": 346,
+        "patch_array_floats": 0
+      },
+      "turns": 43,
+      "cost_usd": 0.03582
+    },
+    {
+      "task_id": "t1_22_ringmod_scifi_arp",
+      "target_wav": "tasks/t1_22_ringmod_scifi_arp/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_22_ringmod_scifi_arp/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_22_ringmod_scifi_arp/submission.pd",
+      "rewards": {
+        "reward": 0.479157,
+        "mrstft_sim": 0.364819,
+        "mel_sim": 0.514733,
+        "env_sim": 0.538991,
+        "spectral_traj_sim": 0.405319,
+        "loudness_sim": 0.991046,
+        "valid_patch": 1,
+        "patch_bytes": 3595,
+        "patch_objects": 43,
+        "patch_array_floats": 0
+      },
+      "turns": 48,
+      "cost_usd": 0.037272
+    },
+    {
+      "task_id": "t1_23_scifi_railgun_charge",
+      "target_wav": "tasks/t1_23_scifi_railgun_charge/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_23_scifi_railgun_charge/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_23_scifi_railgun_charge/submission.pd",
+      "rewards": {
+        "reward": 0.434393,
+        "mrstft_sim": 0.29455,
+        "mel_sim": 0.291125,
+        "env_sim": 0.832271,
+        "spectral_traj_sim": 0.260838,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 3553,
+        "patch_objects": 61,
+        "patch_array_floats": 0
+      },
+      "turns": 30,
+      "cost_usd": 0.029544
+    },
+    {
+      "task_id": "t1_24_clockwork_escapement",
+      "target_wav": "tasks/t1_24_clockwork_escapement/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_24_clockwork_escapement/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_24_clockwork_escapement/submission.pd",
+      "rewards": {
+        "reward": 0.416799,
+        "mrstft_sim": 0.414323,
+        "mel_sim": 0.226655,
+        "env_sim": 0.590125,
+        "spectral_traj_sim": 0.365205,
+        "loudness_sim": 0.775448,
+        "valid_patch": 1,
+        "patch_bytes": 4697,
+        "patch_objects": 91,
+        "patch_array_floats": 0
+      },
+      "turns": 45,
+      "cost_usd": 0.055069
+    },
+    {
+      "task_id": "t1_25_alien_telemetry_swarm",
+      "target_wav": "tasks/t1_25_alien_telemetry_swarm/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t1_25_alien_telemetry_swarm/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t1_25_alien_telemetry_swarm/submission.pd",
+      "rewards": {
+        "reward": 0.323447,
+        "mrstft_sim": 0.165842,
+        "mel_sim": 0.185825,
+        "env_sim": 0.759468,
+        "spectral_traj_sim": 0.079198,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 8874,
+        "patch_objects": 168,
+        "patch_array_floats": 0
+      },
+      "turns": 40,
+      "cost_usd": 0.028779
+    },
+    {
+      "task_id": "t2_01_steinway_piano",
+      "target_wav": "tasks/t2_01_steinway_piano/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_01_steinway_piano/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_01_steinway_piano/submission.pd",
+      "rewards": {
+        "reward": 0.596531,
+        "mrstft_sim": 0.556785,
+        "mel_sim": 0.270578,
+        "env_sim": 0.864184,
+        "spectral_traj_sim": 0.786956,
+        "loudness_sim": 0.955017,
+        "valid_patch": 1,
+        "patch_bytes": 11511,
+        "patch_objects": 154,
+        "patch_array_floats": 0
+      },
+      "turns": 32,
+      "cost_usd": 0.020291
+    },
+    {
+      "task_id": "t2_02_concert_harp",
+      "target_wav": "tasks/t2_02_concert_harp/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_02_concert_harp/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_02_concert_harp/submission.pd",
+      "rewards": {
+        "reward": 0.636268,
+        "mrstft_sim": 0.640025,
+        "mel_sim": 0.313855,
+        "env_sim": 0.873558,
+        "spectral_traj_sim": 0.73202,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 4634,
+        "patch_objects": 86,
+        "patch_array_floats": 0
+      },
+      "turns": 32,
+      "cost_usd": 0.021286
+    },
+    {
+      "task_id": "t2_03_tenor_sax_vibrato",
+      "target_wav": "tasks/t2_03_tenor_sax_vibrato/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_03_tenor_sax_vibrato/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_03_tenor_sax_vibrato/submission.pd",
+      "rewards": {
+        "reward": 0.672211,
+        "mrstft_sim": 0.558355,
+        "mel_sim": 0.50613,
+        "env_sim": 0.912613,
+        "spectral_traj_sim": 0.821448,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 3918,
+        "patch_objects": 77,
+        "patch_array_floats": 0
+      },
+      "turns": 26,
+      "cost_usd": 0.024384
+    },
+    {
+      "task_id": "t2_04_didgeridoo_drone",
+      "target_wav": "tasks/t2_04_didgeridoo_drone/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_04_didgeridoo_drone/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_04_didgeridoo_drone/submission.pd",
+      "rewards": {
+        "reward": 0.650862,
+        "mrstft_sim": 0.514688,
+        "mel_sim": 0.649492,
+        "env_sim": 0.763487,
+        "spectral_traj_sim": 0.718617,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 12624,
+        "patch_objects": 245,
+        "patch_array_floats": 0
+      },
+      "turns": 22,
+      "cost_usd": 0.022214
+    },
+    {
+      "task_id": "t2_05_bowed_psaltery",
+      "target_wav": "tasks/t2_05_bowed_psaltery/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_05_bowed_psaltery/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_05_bowed_psaltery/submission.pd",
+      "rewards": {
+        "reward": 0.661334,
+        "mrstft_sim": 0.517057,
+        "mel_sim": 0.53725,
+        "env_sim": 0.881099,
+        "spectral_traj_sim": 0.843807,
+        "loudness_sim": 0.999087,
+        "valid_patch": 1,
+        "patch_bytes": 10215,
+        "patch_objects": 187,
+        "patch_array_floats": 0
+      },
+      "turns": 56,
+      "cost_usd": 0.060042
+    },
+    {
+      "task_id": "t2_06_tamtam_gong_bloom",
+      "target_wav": "tasks/t2_06_tamtam_gong_bloom/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_06_tamtam_gong_bloom/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_06_tamtam_gong_bloom/submission.pd",
+      "rewards": {
+        "reward": 0.550119,
+        "mrstft_sim": 0.539601,
+        "mel_sim": 0.235717,
+        "env_sim": 0.849423,
+        "spectral_traj_sim": 0.536582,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 10472,
+        "patch_objects": 183,
+        "patch_array_floats": 0
+      },
+      "turns": 54,
+      "cost_usd": 0.037946
+    },
+    {
+      "task_id": "t2_07_rubbed_wine_glass",
+      "target_wav": "tasks/t2_07_rubbed_wine_glass/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_07_rubbed_wine_glass/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_07_rubbed_wine_glass/submission.pd",
+      "rewards": {
+        "reward": 0.50841,
+        "mrstft_sim": 0.490029,
+        "mel_sim": 0.187136,
+        "env_sim": 0.710496,
+        "spectral_traj_sim": 0.657175,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 5618,
+        "patch_objects": 107,
+        "patch_array_floats": 0
+      },
+      "turns": 27,
+      "cost_usd": 0.024947
+    },
+    {
+      "task_id": "t2_08_mbira_buzz_tine",
+      "target_wav": "tasks/t2_08_mbira_buzz_tine/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_08_mbira_buzz_tine/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_08_mbira_buzz_tine/submission.pd",
+      "rewards": {
+        "reward": 0.60446,
+        "mrstft_sim": 0.556275,
+        "mel_sim": 0.468511,
+        "env_sim": 0.849199,
+        "spectral_traj_sim": 0.564012,
+        "loudness_sim": 0.784057,
+        "valid_patch": 1,
+        "patch_bytes": 15004,
+        "patch_objects": 304,
+        "patch_array_floats": 0
+      },
+      "turns": 59,
+      "cost_usd": 0.054569
+    },
+    {
+      "task_id": "t2_09_crash_cymbal_wash",
+      "target_wav": "tasks/t2_09_crash_cymbal_wash/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_09_crash_cymbal_wash/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_09_crash_cymbal_wash/submission.pd",
+      "rewards": {
+        "reward": 0.520541,
+        "mrstft_sim": 0.344159,
+        "mel_sim": 0.531676,
+        "env_sim": 0.889058,
+        "spectral_traj_sim": 0.384444,
+        "loudness_sim": 0.700942,
+        "valid_patch": 1,
+        "patch_bytes": 7972,
+        "patch_objects": 146,
+        "patch_array_floats": 0
+      },
+      "turns": 41,
+      "cost_usd": 0.043092
+    },
+    {
+      "task_id": "t2_10_timpani_roll",
+      "target_wav": "tasks/t2_10_timpani_roll/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_10_timpani_roll/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_10_timpani_roll/submission.pd",
+      "rewards": {
+        "reward": 0.460929,
+        "mrstft_sim": 0.456623,
+        "mel_sim": 0.517197,
+        "env_sim": 0.337469,
+        "spectral_traj_sim": 0.276964,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 3385,
+        "patch_objects": 72,
+        "patch_array_floats": 0
+      },
+      "turns": 23,
+      "cost_usd": 0.01381
+    },
+    {
+      "task_id": "t2_11_tubular_bells_chime",
+      "target_wav": "tasks/t2_11_tubular_bells_chime/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_11_tubular_bells_chime/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_11_tubular_bells_chime/submission.pd",
+      "rewards": {
+        "reward": 0.624379,
+        "mrstft_sim": 0.619534,
+        "mel_sim": 0.326593,
+        "env_sim": 0.933112,
+        "spectral_traj_sim": 0.583578,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 10118,
+        "patch_objects": 142,
+        "patch_array_floats": 0
+      },
+      "turns": 25,
+      "cost_usd": 0.025629
+    },
+    {
+      "task_id": "t2_12_bowed_vibraphone",
+      "target_wav": "tasks/t2_12_bowed_vibraphone/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_12_bowed_vibraphone/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_12_bowed_vibraphone/submission.pd",
+      "rewards": {
+        "reward": 0.583606,
+        "mrstft_sim": 0.584796,
+        "mel_sim": 0.241176,
+        "env_sim": 0.881416,
+        "spectral_traj_sim": 0.609985,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 8262,
+        "patch_objects": 159,
+        "patch_array_floats": 0
+      },
+      "turns": 23,
+      "cost_usd": 0.028478
+    },
+    {
+      "task_id": "t2_13_glass_shatter",
+      "target_wav": "tasks/t2_13_glass_shatter/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_13_glass_shatter/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_13_glass_shatter/submission.pd",
+      "rewards": {
+        "reward": 0.668088,
+        "mrstft_sim": 0.566437,
+        "mel_sim": 0.673933,
+        "env_sim": 0.85132,
+        "spectral_traj_sim": 0.56817,
+        "loudness_sim": 0.904756,
+        "valid_patch": 1,
+        "patch_bytes": 8336,
+        "patch_objects": 154,
+        "patch_array_floats": 0
+      },
+      "turns": 22,
+      "cost_usd": 0.013436
+    },
+    {
+      "task_id": "t2_14_wooden_door_creak",
+      "target_wav": "tasks/t2_14_wooden_door_creak/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_14_wooden_door_creak/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_14_wooden_door_creak/submission.pd",
+      "rewards": {
+        "reward": 0.491584,
+        "mrstft_sim": 0.391669,
+        "mel_sim": 0.406013,
+        "env_sim": 0.822477,
+        "spectral_traj_sim": 0.269546,
+        "loudness_sim": 0.884752,
+        "valid_patch": 1,
+        "patch_bytes": 4168,
+        "patch_objects": 58,
+        "patch_array_floats": 0
+      },
+      "turns": 62,
+      "cost_usd": 0.05272
+    },
+    {
+      "task_id": "t2_15_spinning_metal_lid",
+      "target_wav": "tasks/t2_15_spinning_metal_lid/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_15_spinning_metal_lid/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_15_spinning_metal_lid/submission.pd",
+      "rewards": {
+        "reward": 0.392907,
+        "mrstft_sim": 0.291619,
+        "mel_sim": 0.214653,
+        "env_sim": 0.761323,
+        "spectral_traj_sim": 0.197109,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 4915,
+        "patch_objects": 49,
+        "patch_array_floats": 0
+      },
+      "turns": 18,
+      "cost_usd": 0.013199
+    },
+    {
+      "task_id": "t2_16_thunderclap_roll",
+      "target_wav": "tasks/t2_16_thunderclap_roll/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_16_thunderclap_roll/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_16_thunderclap_roll/submission.pd",
+      "rewards": {
+        "reward": 0.650195,
+        "mrstft_sim": 0.626617,
+        "mel_sim": 0.573235,
+        "env_sim": 0.746683,
+        "spectral_traj_sim": 0.555211,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 1973,
+        "patch_objects": 31,
+        "patch_array_floats": 0
+      },
+      "turns": 26,
+      "cost_usd": 0.019565
+    },
+    {
+      "task_id": "t2_17_pouring_water",
+      "target_wav": "tasks/t2_17_pouring_water/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_17_pouring_water/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_17_pouring_water/submission.pd",
+      "rewards": {
+        "reward": 0.506975,
+        "mrstft_sim": 0.457565,
+        "mel_sim": 0.456909,
+        "env_sim": 0.584628,
+        "spectral_traj_sim": 0.39235,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 2149,
+        "patch_objects": 30,
+        "patch_array_floats": 0
+      },
+      "turns": 23,
+      "cost_usd": 0.022259
+    },
+    {
+      "task_id": "t2_18_songbird_trill",
+      "target_wav": "tasks/t2_18_songbird_trill/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_18_songbird_trill/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_18_songbird_trill/submission.pd",
+      "rewards": {
+        "reward": 0.554163,
+        "mrstft_sim": 0.51523,
+        "mel_sim": 0.315326,
+        "env_sim": 0.810105,
+        "spectral_traj_sim": 0.541804,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 3411,
+        "patch_objects": 37,
+        "patch_array_floats": 0
+      },
+      "turns": 27,
+      "cost_usd": 0.030521
+    },
+    {
+      "task_id": "t2_19_rooster_crow",
+      "target_wav": "tasks/t2_19_rooster_crow/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_19_rooster_crow/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_19_rooster_crow/submission.pd",
+      "rewards": {
+        "reward": 0.646069,
+        "mrstft_sim": 0.51252,
+        "mel_sim": 0.675133,
+        "env_sim": 0.916467,
+        "spectral_traj_sim": 0.406025,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 2244,
+        "patch_objects": 32,
+        "patch_array_floats": 0
+      },
+      "turns": 24,
+      "cost_usd": 0.021977
+    },
+    {
+      "task_id": "t2_20_fireworks_burst",
+      "target_wav": "tasks/t2_20_fireworks_burst/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_20_fireworks_burst/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_20_fireworks_burst/submission.pd",
+      "rewards": {
+        "reward": 0.396293,
+        "mrstft_sim": 0.325823,
+        "mel_sim": 0.425939,
+        "env_sim": 0.445147,
+        "spectral_traj_sim": 0.173275,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 3320,
+        "patch_objects": 53,
+        "patch_array_floats": 0
+      },
+      "turns": 20,
+      "cost_usd": 0.015852
+    },
+    {
+      "task_id": "t2_21_civil_defense_siren",
+      "target_wav": "tasks/t2_21_civil_defense_siren/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_21_civil_defense_siren/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_21_civil_defense_siren/submission.pd",
+      "rewards": {
+        "reward": 0.657612,
+        "mrstft_sim": 0.751485,
+        "mel_sim": 0.242627,
+        "env_sim": 0.921757,
+        "spectral_traj_sim": 0.638554,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 1730,
+        "patch_objects": 28,
+        "patch_array_floats": 0
+      },
+      "turns": 25,
+      "cost_usd": 0.020651
+    },
+    {
+      "task_id": "t2_22_guitar_whammy_dive",
+      "target_wav": "tasks/t2_22_guitar_whammy_dive/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_22_guitar_whammy_dive/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_22_guitar_whammy_dive/submission.pd",
+      "rewards": {
+        "reward": 0.427987,
+        "mrstft_sim": 0.248713,
+        "mel_sim": 0.364283,
+        "env_sim": 0.779401,
+        "spectral_traj_sim": 0.280093,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 4785,
+        "patch_objects": 83,
+        "patch_array_floats": 0
+      },
+      "turns": 25,
+      "cost_usd": 0.025284
+    },
+    {
+      "task_id": "t2_23_cinematic_metal_hit",
+      "target_wav": "tasks/t2_23_cinematic_metal_hit/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_23_cinematic_metal_hit/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_23_cinematic_metal_hit/submission.pd",
+      "rewards": {
+        "reward": 0.562838,
+        "mrstft_sim": 0.619475,
+        "mel_sim": 0.266552,
+        "env_sim": 0.728792,
+        "spectral_traj_sim": 0.517985,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 5985,
+        "patch_objects": 104,
+        "patch_array_floats": 0
+      },
+      "turns": 21,
+      "cost_usd": 0.024945
+    },
+    {
+      "task_id": "t2_24_cinematic_sub_drop",
+      "target_wav": "tasks/t2_24_cinematic_sub_drop/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_24_cinematic_sub_drop/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_24_cinematic_sub_drop/submission.pd",
+      "rewards": {
+        "reward": 0.924188,
+        "mrstft_sim": 0.902486,
+        "mel_sim": 0.88535,
+        "env_sim": 0.9754,
+        "spectral_traj_sim": 0.952251,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 2062,
+        "patch_objects": 19,
+        "patch_array_floats": 0
+      },
+      "turns": 11,
+      "cost_usd": 0.01359
+    },
+    {
+      "task_id": "t2_25_cyborganic_sci_fi",
+      "target_wav": "tasks/t2_25_cyborganic_sci_fi/environment/target.wav",
+      "rendered_wav": "results/gpt-6-luna-max/t2_25_cyborganic_sci_fi/rendered.wav",
+      "submission_pd": "results/gpt-6-luna-max/t2_25_cyborganic_sci_fi/submission.pd",
+      "rewards": {
+        "reward": 0.602954,
+        "mrstft_sim": 0.707292,
+        "mel_sim": 0.38268,
+        "env_sim": 0.46704,
+        "spectral_traj_sim": 0.735834,
+        "loudness_sim": 1.0,
+        "valid_patch": 1,
+        "patch_bytes": 10750,
+        "patch_objects": 230,
+        "patch_array_floats": 0
+      },
+      "turns": 21,
+      "cost_usd": 0.020506
     }
   ]
 }

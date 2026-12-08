@@ -14,7 +14,7 @@ function pipelinePatch(best) {
 #X obj 20 120 submission.pd;
 #X obj 20 178 sdb-verify --reference;
 #X floatatom 20 230 6 0 0 0 - - - 0;
-#X text 250 14 48 kHz stereo clip \\, 1.5-4 s, f 30;
+#X text 250 14 48 kHz stereo clip \\, 2.2-4.0 s, f 30;
 #X text 250 58 offline sandbox: python dsp tools \\, sdb-render previews \\, no web, f 30;
 #X text 250 120 pd-vanilla abstraction: [inlet] -> 2x [outlet~], f 30;
 #X text 250 170 lint \\, then clean-room pd -batch render without the target, f 30;
@@ -49,7 +49,7 @@ function intro(data) {
   const nT1 = data.tasks.filter((t) => t.tier === 'tier-1').length;
   const nT2 = data.tasks.length - nT1;
   w.body.append(
-    h('div', { class: 'row', style: { marginBottom: '18px', gap: '18px' } }, obj('sound-design-bench v1', { big: true }), comment('can a coding agent reverse-engineer a sound?', { cls: 'dim lede' })),
+    h('div', { class: 'row', style: { marginBottom: '18px', gap: '18px' } }, obj(`sound-design-bench ${data.version || 'v2'}`, { big: true }), comment('can a coding agent reverse-engineer a sound?', { cls: 'dim lede' })),
     h(
       'div',
       { class: 'intro-grid' },
@@ -57,15 +57,15 @@ function intro(data) {
         'div',
         { class: 'stack' },
         comment(
-          'Each task hands an AI coding agent a short target clip (target.wav) and an offline Linux sandbox with Pure Data and Python DSP tools. The agent has to build a Pure Data (pd-vanilla) patch that recreates the sound: oscillators, filters, envelopes, delays, wired up as a signal-flow graph.',
+          'Each task hands an AI coding agent a short target clip (target.wav) with blind instructions (no spoiler title or hints) and an offline Linux sandbox with Pure Data and Python DSP tools. The agent has to build a Pure Data (pd-vanilla) patch that recreates the sound from scratch.',
           { cls: 'lede' },
         ),
         comment(
-          'A separate verifier statically lints the patch (no sample loading, no PCM smuggling), re-renders it from scratch without access to the target, and scores the render against the ground truth with five DSP similarity metrics.',
+          'A separate verifier statically lints the patch (no sample loading, no PCM smuggling), re-renders it cleanly without access to the target, and scores the render against the ground truth with five DSP similarity metrics.',
           { cls: 'lede' },
         ),
         comment(
-          `${data.tasks.length} tasks: ${nT1} tier-1 sounds synthesised in Pd itself (exact matches are possible) and ${nT2} tier-2 sounds generated outside Pd with physical / SciPy DSP (only approximations are possible). Every patch on this site runs live in your browser through libpd compiled to WebAssembly.`,
+          `${data.tasks.length} tasks: ${nT1} tier-1 sounds synthesised in Pure Data (exact matches are possible) and ${nT2} tier-2 real-world CC0 / Public Domain audio recordings with no Pure Data ground truth (creative procedural approximations only). Every patch on this site runs live in your browser through libpd compiled to WebAssembly.`,
           { cls: 'lede dim' },
         ),
         h(
@@ -85,25 +85,28 @@ function intro(data) {
 
 function leaderboard(data) {
   const w = win('leaderboard.pd', '~/sound-design-bench/results', { id: 'leaderboard' });
-  const bestPerTask = {};
-  for (const t of data.tasks) {
-    bestPerTask[t.id] = Math.max(...data.runs.map((r) => r.results[t.id]?.rewards?.reward ?? -1));
-  }
-  const bestMean = Math.max(...data.runs.map((r) => r.mean_reward));
+  const nT1 = data.tasks.filter((t) => t.tier === 'tier-1').length;
+  const nT2 = data.tasks.length - nT1;
+  const bestMean = data.runs.length ? Math.max(...data.runs.map((r) => r.mean_reward)) : -1;
+  const bestT1 = data.runs.length ? Math.max(...data.runs.map((r) => r.tier1_mean_reward ?? -1)) : -1;
+  const bestT2 = data.runs.length ? Math.max(...data.runs.map((r) => r.tier2_mean_reward ?? -1)) : -1;
   const head = h(
     'tr',
     {},
     h('th', {}, '#'),
     h('th', {}, 'model'),
     h('th', {}, 'reasoning'),
-    h('th', {}, 'mean reward'),
-    ...data.tasks.map((t) =>
-      h('th', { class: 'tk', title: `${t.title} (${t.tier}, ${t.difficulty})` }, h('div', {}, t.id.replace(/^(t\d)_(\d+)_.*/, '$1·$2')), h('div', { class: 'dim', style: { whiteSpace: 'normal', maxWidth: '10ch', marginLeft: 'auto' } }, t.short.replace(/_/g, ' '))),
-    ),
+    h('th', {}, `overall (${data.tasks.length})`),
+    h('th', { class: 'num' }, `tier-1 · pd (${nT1})`),
+    h('th', { class: 'num' }, `tier-2 · cc0 (${nT2})`),
+    h('th', { class: 'num' }, 'completed'),
     h('th', { class: 'num' }, 'cost'),
     h('th', { class: 'num' }, 'turns'),
   );
   const rows = data.runs.map((r, i) => {
+    const t1 = r.tier1_mean_reward;
+    const t2 = r.tier2_mean_reward;
+    const multi = data.runs.length > 1;
     const tr = h(
       'tr',
       { class: 'run', onclick: (e) => !e.target.closest('a') && (location.href = modelHref(r)) },
@@ -113,82 +116,185 @@ function leaderboard(data) {
       h(
         'td',
         {},
-        h('div', { class: 'score-cell' }, num(fmt.score(r.mean_reward), { cls: r.mean_reward === bestMean ? 'best' : '' }), hsl(r.mean_reward, { cls: 'thin', title: fmt.score4(r.mean_reward) })),
-        r.n_completed < data.tasks.length ? h('div', { class: 'dim' }, `${r.n_completed}/${data.tasks.length} tasks`) : null,
+        h('div', { class: 'score-cell' }, num(fmt.score(r.mean_reward), { cls: multi && Math.abs(r.mean_reward - bestMean) < 1e-9 ? 'best' : '' }), hsl(r.mean_reward, { cls: 'thin', title: fmt.score4(r.mean_reward) })),
       ),
-      ...data.tasks.map((t) => {
-        const v = r.results[t.id]?.rewards?.reward;
-        return h(
-          'td',
-          { class: 'num' },
-          v == null
-            ? h('span', { class: 'dim' }, '—')
-            : h('a', { class: `taskscore ${Math.abs(v - bestPerTask[t.id]) < 1e-9 && data.runs.length > 1 ? 'best' : ''}`, href: modelHref(r, t.id), title: `${t.title}: ${fmt.score4(v)}` }, fmt.score(v)),
-        );
-      }),
+      h(
+        'td',
+        { class: 'num' },
+        t1 == null ? h('span', { class: 'dim' }, '—') : h('span', { class: multi && Math.abs(t1 - bestT1) < 1e-9 ? 'best' : '' }, fmt.score(t1)),
+      ),
+      h(
+        'td',
+        { class: 'num' },
+        t2 == null ? h('span', { class: 'dim' }, '—') : h('span', { class: multi && Math.abs(t2 - bestT2) < 1e-9 ? 'best' : '' }, fmt.score(t2)),
+      ),
+      h('td', { class: 'num dim' }, `${r.n_completed}/${data.tasks.length}`),
       h('td', { class: 'num' }, fmt.usd(r.total_cost_usd)),
       h('td', { class: 'num dim' }, fmt.int(r.total_turns)),
     );
     return tr;
   });
   w.body.append(
-    comment(`mean reward over ${data.tasks.length} tasks (missing tasks count as 0) · bold = best per column · click a row to listen to its patches`, { cls: 'dim' }),
+    comment(`mean reward over ${data.tasks.length} tasks (${nT1} tier-1 Pd + ${nT2} tier-2 CC0; missing tasks count as 0) · click a row to inspect per-task audio & patches`, { cls: 'dim' }),
     h('div', { class: 'spacer-v' }),
     h('div', { class: 'scroll-x' }, h('table', { class: 'lb' }, h('thead', {}, head), h('tbody', {}, rows))),
   );
-  if (!data.runs.length) w.body.append(comment('no results yet: add results/<run>/summary.json and rebuild.', { cls: 'dim' }));
+  if (!data.runs.length) {
+    const note = data.v1_pilot_archived
+      ? 'no v2 (50-task) runs published yet: add results/<run>/summary.json and rebuild. (6-task v1 pilot results are archived in results/v1_pilot/.)'
+      : 'no results yet: add results/<run>/summary.json and rebuild.';
+    w.body.append(h('div', { class: 'spacer-v' }), comment(note, { cls: 'dim' }));
+  }
   return w.root;
 }
 
 function taskCards(data) {
   const w = win('tasks.pd', '~/sound-design-bench/tasks', { id: 'tasks' });
+  const nT1 = data.tasks.filter((t) => t.tier === 'tier-1').length;
+  const nT2 = data.tasks.length - nT1;
+  const nMed = data.tasks.filter((t) => t.difficulty === 'medium').length;
+  const nHard = data.tasks.filter((t) => t.difficulty === 'hard').length;
+
+  const filters = [
+    { key: 'all', label: `all (${data.tasks.length})`, pred: () => true },
+    { key: 'tier-1', label: `tier-1 · pd (${nT1})`, pred: (t) => t.tier === 'tier-1' },
+    { key: 'tier-2', label: `tier-2 · cc0 (${nT2})`, pred: (t) => t.tier === 'tier-2' },
+    ...(nMed ? [{ key: 'medium', label: `medium (${nMed})`, pred: (t) => t.difficulty === 'medium' }] : []),
+    ...(nHard ? [{ key: 'hard', label: `hard (${nHard})`, pred: (t) => t.difficulty === 'hard' }] : []),
+  ];
+
+  let activeFilter = 'all';
+  const filterButtons = new Map();
+  const cardItems = [];
+
   const grid = h('div', { class: 'tasks' });
+
+  // Lazy-decode waveforms only as cards scroll into view (avoids fetching 50 WAVs up front).
+  const waveObs =
+    typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver(
+          (entries) => {
+            for (const ent of entries) {
+              if (!ent.isIntersecting) continue;
+              const draw = ent.target._drawWave;
+              if (draw) {
+                waveObs.unobserve(ent.target);
+                draw();
+              }
+            }
+          },
+          { rootMargin: '320px 0px' },
+        )
+      : null;
+
   for (const t of data.tasks) {
-    const graph = h('div', { class: 'graph wave', style: { height: '64px' } }, h('canvas'), h('span', { class: 'label' }, 'target'));
+    const graph = h('div', { class: 'graph wave', style: { height: '64px' } }, h('canvas'), h('span', { class: 'label' }, t.tier === 'tier-2' ? 'target · cc0' : 'target · pd'));
     const id = `target:${t.id}`;
     let buf = null;
-    const ensure = async () => (buf ||= await loadBuffer(t.target));
+    let loading = null;
+    const ensure = () => {
+      if (buf) return Promise.resolve(buf);
+      if (!loading) {
+        loading = loadBuffer(t.target).then((b) => {
+          buf = b;
+          return b;
+        });
+      }
+      return loading;
+    };
+    const drawIfLoaded = () => {
+      if (buf) drawWave(graph.querySelector('canvas'), buf);
+    };
+    const loadAndDraw = () => ensure().then((b) => drawWave(graph.querySelector('canvas'), b));
+
     const play = async (offset = 0) => {
       const b = await ensure();
+      drawIfLoaded();
       if (nowPlaying()?.id === id && offset === 0) return stopAll();
       playBuffer(b, id, offset);
     };
     graph.addEventListener('click', async (e) => {
       const r = graph.getBoundingClientRect();
       const b = await ensure();
+      drawIfLoaded();
       play(((e.clientX - r.left) / r.width) * b.duration);
     });
     attachPlayhead(graph, [id], () => t.duration_sec);
-    afterMount.push(() => ensure().then((b) => drawWave(graph.querySelector('canvas'), b)));
+    afterMount.push(drawIfLoaded);
 
     const runs = [...data.runs]
       .filter((r) => r.results[t.id])
       .sort((a, b) => (b.results[t.id].rewards.reward ?? 0) - (a.results[t.id].rewards.reward ?? 0));
-    const minis = h(
+    const minis = runs.length
+      ? h(
+          'div',
+          { class: 'minis' },
+          runs.map((r) => {
+            const v = r.results[t.id].rewards.reward;
+            return h('a', { href: modelHref(r, t.id) }, h('span', { class: 'name' }, runLabel(r)), hsl(v, { cls: 'thin', title: fmt.score4(v) }), num(fmt.score(v)));
+          }),
+        )
+      : null;
+
+    const prov = t.source
+      ? h(
+          'div',
+          { class: 'prov dim' },
+          h('span', {}, `${t.source.license || 'CC0-1.0'} · ${t.source.author || t.source.repository} · `),
+          h('a', { href: t.source.url, target: '_blank', rel: 'noreferrer' }, t.source.repository),
+        )
+      : null;
+
+    const card = h(
       'div',
-      { class: 'minis' },
-      runs.map((r) => {
-        const v = r.results[t.id].rewards.reward;
-        return h('a', { href: modelHref(r, t.id) }, h('span', { class: 'name' }, runLabel(r)), hsl(v, { cls: 'thin', title: fmt.score4(v) }), num(fmt.score(v)));
-      }),
-    );
-    grid.append(
+      { class: 'task-card' },
       h(
         'div',
-        { class: 'task-card' },
-        h(
-          'div',
-          { class: 'head' },
-          bng(() => play(0), { title: `play ${t.id} target` }),
-          h('div', { class: 'stack', style: { gap: '2px' } }, h('strong', {}, t.title), h('span', { class: 'meta' }, `${t.id} · ${t.tier} · ${t.difficulty} · ${fmt.sec(t.duration_sec)}`)),
-        ),
-        comment(t.description, { cls: 'dim' }),
-        graph,
-        minis,
+        { class: 'head' },
+        bng(() => play(0), { title: `play ${t.id} target` }),
+        h('div', { class: 'stack', style: { gap: '2px' } }, h('strong', {}, t.title), h('span', { class: 'meta' }, `${t.id} · ${t.tier} · ${t.difficulty} · ${fmt.sec(t.duration_sec)}`)),
       ),
+      comment(t.description, { cls: 'dim' }),
+      prov,
+      graph,
+      minis,
     );
+    card._drawWave = loadAndDraw;
+    if (waveObs) waveObs.observe(card);
+    else afterMount.push(loadAndDraw);
+
+    cardItems.push({ task: t, el: card, redraw: drawIfLoaded });
+    grid.append(card);
   }
-  w.body.append(comment('click [bng] or the array to hear the ground-truth clip', { cls: 'dim' }), h('div', { class: 'spacer-v' }), grid);
+
+  const applyFilter = (key) => {
+    activeFilter = key;
+    const f = filters.find((x) => x.key === key) || filters[0];
+    for (const [k, btn] of filterButtons) btn.classList.toggle('sel', k === activeFilter);
+    for (const item of cardItems) {
+      const show = f.pred(item.task);
+      item.el.classList.toggle('hide', !show);
+      if (show) item.redraw();
+    }
+  };
+
+  const filterBar = h(
+    'div',
+    { class: 'row filter-bar' },
+    ...filters.map((f) => {
+      const btn = h('button', { type: 'button', class: `o ${f.key === activeFilter ? 'sel' : ''}`, onclick: () => applyFilter(f.key) }, f.label);
+      filterButtons.set(f.key, btn);
+      return btn;
+    }),
+  );
+
+  w.body.append(
+    comment('click [bng] or the array to hear each ground-truth clip (agents receive target.wav blindly with no title or description)', { cls: 'dim' }),
+    h('div', { class: 'spacer-v' }),
+    filterBar,
+    h('div', { class: 'spacer-v' }),
+    grid,
+  );
   return w.root;
 }
 
@@ -214,7 +320,7 @@ function method(data) {
         'div',
         { class: 'stack' },
         h('strong', {}, 'anti-cheat'),
-        comment('Submissions are plain-text .pd graphs. The linter rejects file / network / OS objects (readsf~, soundfiler, text, netsend, shell …), dynamic patching, path traversal and externals, and caps size (64 KB), objects (250), inline array floats (512) and numeric literals (1024), so raw audio cannot be smuggled into the patch.', { cls: 'dim' }),
+        comment('Submissions are plain-text .pd graphs. The linter rejects file / network / OS objects (readsf~, soundfiler, text, netsend, shell …), dynamic patching, path traversal and externals, and caps size (128 KB), objects (400), subpatches (12), inline array floats (512) and numeric literals (2,048), so raw audio cannot be smuggled into the patch.', { cls: 'dim' }),
         h('strong', {}, 'in-browser playback'),
         comment('Model pages load submission.pd into libpd-wasm through a small harness that mirrors the verifier driver: reload, bang the [inlet] at t = 0, gate the output to the render window. The live output matches the verifier\u2019s offline render.', { cls: 'dim' }),
       ),
@@ -227,12 +333,11 @@ async function main() {
   try {
     const data = await loadData();
     app.append(intro(data), leaderboard(data), taskCards(data), method(data), footer(data));
-    const drawAll = () => afterMount.forEach((f) => f());
-    requestAnimationFrame(drawAll);
+    const redrawLoaded = () => afterMount.forEach((f) => f());
     let rt;
     window.addEventListener('resize', () => {
       clearTimeout(rt);
-      rt = setTimeout(drawAll, 150);
+      rt = setTimeout(redrawLoaded, 150);
     });
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   } catch (e) {

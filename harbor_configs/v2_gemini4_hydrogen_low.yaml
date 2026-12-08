@@ -1,0 +1,26 @@
+# Harbor job configuration for Sound Design Bench v2 (50 tasks): Gemini 4 Hydrogen (low, XML)
+# Usage:
+#   export OPENROUTER_API_KEY=...
+#   harbor run -c harbor_configs/v2_gemini4_hydrogen_low.yaml
+
+jobs_dir: jobs
+job_name: v2_gemini4_hydrogen_low
+n_concurrent_trials: 2
+verifier_timeout_multiplier: 4.0
+retry:
+  max_retries: 3
+  min_wait_sec: 15.0
+  max_wait_sec: 60.0
+environment:
+  type: docker
+agents:
+  - name: terminus-2
+    model_name: openrouter/google/gemini-4-hydrogen
+    kwargs:
+      reasoning_effort: low
+      parser_name: xml
+      temperature: 1.0
+      llm_call_kwargs:
+        max_tokens: 8192
+datasets:
+  - path: tasks

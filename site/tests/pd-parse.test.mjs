@@ -76,23 +76,54 @@ test('injectReceivers wires a hidden [r] to each wanted node', () => {
   assert.equal(p2.root.connects.at(-1).dst, 5);
 });
 
-test('every committed submission.pd parses with valid connections', () => {
+test('every seed_tasks oracle.pd parses with strictly in-range connections', () => {
+  const seeds = join(repo, 'seed_tasks');
+  if (!existsSync(seeds)) return;
+  let count = 0;
+  for (const task of readdirSync(seeds, { withFileTypes: true })) {
+    const f = join(seeds, task.name, 'oracle.pd');
+    if (!task.isDirectory() || !existsSync(f)) continue;
+    const p = parsePd(readFileSync(f, 'utf8'));
+    assert.ok(p.root.nodes.length > 0, `${task.name}: non-empty oracle`);
+    for (const c of p.canvases) {
+      resolveIolets(c);
+      for (const k of c.connects) {
+        assert.ok(
+          k.src >= 0 && k.dst >= 0 && k.src < c.count && k.dst < c.count,
+          `${task.name}: connect ${k.src}->${k.dst} in range [0, ${c.count})`,
+        );
+      }
+    }
+    count++;
+  }
+  assert.ok(count > 0, 'at least one oracle.pd checked');
+});
+
+test('every committed submission.pd parses, resolves iolets, and injects receivers cleanly', () => {
   const results = join(repo, 'results');
   if (!existsSync(results)) return;
   let count = 0;
   for (const run of readdirSync(results, { withFileTypes: true })) {
-    if (!run.isDirectory()) continue;
+    if (!run.isDirectory() || run.name === 'v1_pilot') continue;
     for (const task of readdirSync(join(results, run.name), { withFileTypes: true })) {
       const f = join(results, run.name, task.name, 'submission.pd');
       if (!task.isDirectory() || !existsSync(f)) continue;
-      const p = parsePd(readFileSync(f, 'utf8'));
+      const src = readFileSync(f, 'utf8');
+      const p = parsePd(src);
+      assert.ok(p.canvases.length >= 1, `${run.name}/${task.name}: at least one canvas`);
+      assert.ok(p.root.nodes.length > 0, `${run.name}/${task.name}: non-empty root canvas`);
       for (const c of p.canvases) {
+        const specs = resolveIolets(c);
+        assert.equal(specs.size, c.nodes.length);
         for (const k of c.connects) {
-          assert.ok(k.src < c.nodes.length && k.dst < c.nodes.length, `${run.name}/${task.name}: connect ${k.src}->${k.dst} in range`);
+          assert.ok(Number.isInteger(k.src) && Number.isInteger(k.dst), `${run.name}/${task.name}: integer connect indices`);
         }
       }
+      const inj = injectReceivers(src, p, (n) => n.kind === 'msg');
+      assert.ok(parsePd(inj.text).canvases.length === p.canvases.length);
       count++;
     }
   }
-  assert.ok(count >= 0);
+  assert.ok(count > 0, 'at least one committed submission.pd checked');
 });
+

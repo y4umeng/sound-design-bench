@@ -1,0 +1,9 @@
+#N canvas 0 50 520 320 12;
+#X obj 40 30 inlet;
+#X obj 40 60 osc~ 2100;
+#X obj 40 90 *~ 0.2;
+#X obj 40 120 outlet~;
+#X obj 160 120 outlet~;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;
+#X connect 2 0 4 0;
