@@ -11,14 +11,15 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import tomli_w
 
 from sound_design_bench.engines import get_engine
 from sound_design_bench.metrics.audio_io import load_stereo_wav, peak_normalize, write_wav_pcm24
 from sound_design_bench.tasks.schema import NetworkProfile, SeedTaskSpec, load_seed_spec
 
-DEFAULT_AGENT_IMAGE = "sdb-puredata-agent:0.1.0"
-DEFAULT_VERIFIER_IMAGE = "sdb-puredata-verifier:0.1.0"
+DEFAULT_AGENT_IMAGE = "sdb-puredata-agent:0.2.0"
+DEFAULT_VERIFIER_IMAGE = "sdb-puredata-verifier:0.2.0"
 DEFAULT_ALLOWLIST_HOSTS = ["openrouter.ai", "api.openai.com", "api.anthropic.com"]
 
 
@@ -32,6 +33,8 @@ def _asset_text(filename: str) -> str:
 
 def _render_target_wav(spec: SeedTaskSpec, seed_task_dir: Path, out_wav: Path) -> None:
     """Materialize the ground-truth 24-bit 48 kHz stereo target.wav for a seed task."""
+    expected_samples = round(spec.duration_sec * spec.sample_rate)
+
     if spec.target_source == "oracle":
         engine = get_engine(spec.engine)
         oracle_pd = seed_task_dir / "oracle.pd"
@@ -85,7 +88,6 @@ def _render_target_wav(spec: SeedTaskSpec, seed_task_dir: Path, out_wav: Path) -
             )
         # Re-read and enforce exact 24-bit 48 kHz stereo PCM format
         audio, sr = load_stereo_wav(out_wav, target_sr=spec.sample_rate)
-        expected_samples = round(spec.duration_sec * spec.sample_rate)
         if audio.shape[0] != expected_samples:
             raise RuntimeError(
                 f"Generator for {spec.id} produced {audio.shape[0]} samples, expected {expected_samples}"
@@ -94,10 +96,30 @@ def _render_target_wav(spec: SeedTaskSpec, seed_task_dir: Path, out_wav: Path) -
         return
 
     if spec.target_source == "file":
-        src = seed_task_dir / "target.wav"
+        src = seed_task_dir / "target.flac"
         if not src.exists():
-            raise FileNotFoundError(f"Missing target.wav for file-sourced task '{spec.id}'")
+            src = seed_task_dir / "target.wav"
+        if not src.exists():
+            raise FileNotFoundError(
+                f"Missing target.flac or target.wav for file-sourced task '{spec.id}'"
+            )
         audio, sr = load_stereo_wav(src, target_sr=spec.sample_rate)
+        if not np.all(np.isfinite(audio)):
+            raise RuntimeError(f"Source audio for {spec.id} contains NaN or Inf values")
+        peak = float(np.max(np.abs(audio)))
+        if peak < 0.05:
+            raise RuntimeError(f"Source audio for {spec.id} is nearly silent (peak={peak:.6f})")
+        diff = abs(audio.shape[0] - expected_samples)
+        if diff == 1:
+            if audio.shape[0] > expected_samples:
+                audio = audio[:expected_samples]
+            else:
+                audio = np.pad(audio, ((0, 1), (0, 0)))
+        elif diff > 1:
+            raise RuntimeError(
+                f"Source audio for {spec.id} has {audio.shape[0]} samples, "
+                f"expected {expected_samples} ({spec.duration_sec:.2f}s @ {spec.sample_rate} Hz)"
+            )
         write_wav_pcm24(out_wav, audio, sample_rate=sr)
         return
 
@@ -172,18 +194,33 @@ def _build_task_toml(
 
 
 def _build_instruction_md(spec: SeedTaskSpec) -> str:
-    tier_note = (
-        "This target clip was synthesized natively in Pure Data (`pd-vanilla`), so a clean procedural patch can match it very closely."
-        if spec.tier == "tier-1"
-        else "This target clip is an external/physical DSP sound source. Recreate its acoustic character, spectral balance, temporal envelope, and stereo motion as faithfully as possible using Pure Data (`pd-vanilla`) synthesis."
-    )
+    if spec.tier == "tier-1":
+        tier_note = (
+            "This target clip was synthesized natively in Pure Data (`pd-vanilla`), "
+            "so a procedural patch can match it closely."
+        )
+    elif spec.target_source == "file":
+        tier_note = (
+            "This target clip is an external real-world audio recording (no Pure Data "
+            "ground-truth patch exists). Recreate its acoustic character, spectral balance, "
+            "temporal evolution, and stereo image as faithfully as possible using Pure Data "
+            "(`pd-vanilla`) synthesis."
+        )
+    else:
+        tier_note = (
+            "This target clip is an external/physical DSP sound source. Recreate its acoustic "
+            "character, spectral balance, temporal envelope, and stereo motion as faithfully "
+            "as possible using Pure Data (`pd-vanilla`) synthesis."
+        )
+
+    heading = spec.id if spec.blind_instruction else spec.title
     hints_block = ""
-    if spec.hints:
+    if not spec.blind_instruction and spec.hints:
         bullet_lines = "\n".join(f"- {h}" for h in spec.hints)
         hints_block = f"\n## Acoustic Analysis Hints\n\n{bullet_lines}\n"
 
     b = spec.budget
-    return f"""# Sound Design Task: {spec.title}
+    return f"""# Sound Design Task: {heading}
 
 ## Objective
 
@@ -243,10 +280,9 @@ def build_task(
         shutil.rmtree(task_out)
 
     env_dir = task_out / "environment"
-    sol_dir = task_out / "solution"
     tests_dir = task_out / "tests"
     ref_dir = tests_dir / "reference"
-    for d in (env_dir, sol_dir, tests_dir, ref_dir):
+    for d in (env_dir, tests_dir, ref_dir):
         d.mkdir(parents=True, exist_ok=True)
 
     # 1. Materialize ground-truth target.wav once, then copy to both environment/ and tests/reference/
@@ -267,38 +303,47 @@ def build_task(
         encoding="utf-8",
     )
 
-    # 3. Populate solution/ (oracle reference patch + solve.sh)
+    # 3. Populate solution/ when oracle.pd exists (required for Tier 1; omitted for oracle-less Tier 2)
     oracle_pd = seed_task_dir / "oracle.pd"
-    if not oracle_pd.exists():
+    has_oracle = oracle_pd.exists()
+    if spec.target_source == "oracle" and not has_oracle:
         raise FileNotFoundError(f"Missing oracle.pd in {seed_task_dir}")
-    shutil.copy2(oracle_pd, sol_dir / "oracle.pd")
-    src_subpatches = seed_task_dir / "subpatches"
-    copy_subpatches_cmd = ""
-    if src_subpatches.is_dir():
-        shutil.copytree(src_subpatches, sol_dir / "subpatches")
-        copy_subpatches_cmd = 'cp -r "${SCRIPT_DIR}/subpatches/." /workspace/subpatches/\n'
 
-    solve_sh = sol_dir / "solve.sh"
-    solve_sh.write_text(
-        "#!/usr/bin/env bash\n"
-        "set -euo pipefail\n"
-        'SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"\n'
-        'cp "${SCRIPT_DIR}/oracle.pd" /workspace/submission.pd\n'
-        f"{copy_subpatches_cmd}",
-        encoding="utf-8",
-    )
-    solve_sh.chmod(0o755)
+    if has_oracle:
+        sol_dir = task_out / "solution"
+        sol_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(oracle_pd, sol_dir / "oracle.pd")
+        src_subpatches = seed_task_dir / "subpatches"
+        copy_subpatches_cmd = ""
+        if src_subpatches.is_dir():
+            shutil.copytree(src_subpatches, sol_dir / "subpatches")
+            copy_subpatches_cmd = 'cp -r "${SCRIPT_DIR}/subpatches/." /workspace/subpatches/\n'
+
+        solve_sh = sol_dir / "solve.sh"
+        solve_sh.write_text(
+            "#!/usr/bin/env bash\n"
+            "set -euo pipefail\n"
+            'SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"\n'
+            'cp "${SCRIPT_DIR}/oracle.pd" /workspace/submission.pd\n'
+            f"{copy_subpatches_cmd}",
+            encoding="utf-8",
+        )
+        solve_sh.chmod(0o755)
 
     # 4. Populate tests/ (dedicated Harbor 1.4 separate verifier container build context)
-    task_meta = {
+    task_meta: dict[str, Any] = {
         "task_id": spec.id,
         "engine": spec.engine,
         "tier": spec.tier,
         "difficulty": spec.difficulty,
         "duration_sec": spec.duration_sec,
         "sample_rate": spec.sample_rate,
+        "target_source": spec.target_source,
+        "has_oracle": has_oracle,
         "budget": spec.budget.model_dump(),
     }
+    if spec.source is not None:
+        task_meta["source"] = spec.source.model_dump()
     (tests_dir / "task_meta.json").write_text(
         json.dumps(task_meta, indent=2) + "\n", encoding="utf-8"
     )
@@ -346,6 +391,7 @@ def build_all_tasks(
     verifier_image: str = DEFAULT_VERIFIER_IMAGE,
     network_profile: NetworkProfile = NetworkProfile.PORTABLE,
     allowed_hosts: list[str] | None = None,
+    clean: bool = False,
 ) -> list[Path]:
     """Compile every seed task directory containing spec.toml under seed_dir."""
     seed_dirs = sorted([p for p in seed_dir.iterdir() if p.is_dir() and (p / "spec.toml").exists()])
@@ -353,6 +399,12 @@ def build_all_tasks(
         raise FileNotFoundError(f"No seed tasks with spec.toml found under {seed_dir}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    if clean:
+        valid_names = {p.name for p in seed_dirs}
+        for existing in list(out_dir.iterdir()):
+            if existing.is_dir() and existing.name not in valid_names:
+                shutil.rmtree(existing)
+
     built: list[Path] = []
     for sdir in seed_dirs:
         built.append(

@@ -1,0 +1,27 @@
+{
+  "task_id": "t2_04_didgeridoo_drone",
+  "engine": "puredata",
+  "tier": "tier-2",
+  "difficulty": "hard",
+  "duration_sec": 4.0,
+  "sample_rate": 48000,
+  "target_source": "file",
+  "has_oracle": false,
+  "budget": {
+    "max_total_bytes": 131072,
+    "max_objects": 400,
+    "max_array_floats": 512,
+    "max_numeric_literals": 2048,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 12
+  },
+  "source": {
+    "repository": "sgossner/VCSL",
+    "original_file": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Phrase1_Main.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Lip%20Aerophones/Didgeridoo/Didgeridoo1_Phrase1_Main.wav",
+    "license": "CC0-1.0",
+    "author": "Versilian Studios LLC (VCSL)",
+    "trim_start_sec": 4.0,
+    "notes": "4.0s active phrase excerpt starting at 4.0s."
+  }
+}

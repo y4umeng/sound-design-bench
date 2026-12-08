@@ -1,0 +1,16 @@
+# Harbor job configuration for validating all 25 Tier 1 Pure Data oracles.
+# Usage:
+#   harbor run -c harbor_configs/oracle_t1.yaml
+
+jobs_dir: jobs
+n_attempts: 1
+orchestrator:
+  n_concurrent_trials: 4
+environment:
+  type: docker
+agents:
+  - name: oracle
+datasets:
+  - path: tasks
+    task_names:
+      - "t1_*"

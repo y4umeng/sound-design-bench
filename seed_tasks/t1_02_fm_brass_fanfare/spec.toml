@@ -1,0 +1,19 @@
+id = "t1_02_fm_brass_fanfare"
+title = "FM Brass Fanfare with Delayed Bloom & Slapback"
+description = "3-note brassy dual-modulator FM horn motif with delayed harmonic bloom, attack pitch scoop, vibrato, stereo detune, and damped ping-pong slapback."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "fm",
+    "brass",
+    "melody",
+    "pitch-scoop",
+    "vibrato",
+    "stereo-delay",
+]
+hints = []

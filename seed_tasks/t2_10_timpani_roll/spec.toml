@@ -1,0 +1,21 @@
+id = "t2_10_timpani_roll"
+title = "Orchestral Timpani Roll"
+description = "Stereo orchestral kettledrum mallet roll with rapid micro-timed felt impacts, booming pitched calfskin membrane resonances, and hall ambience."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "timpani", "percussion", "membranophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani2_Roll_v5_rr1_Sum.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Roll/Timpani2_Roll_v5_rr1_Sum.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 0.00
+notes = "Timpani roll velocity 5 summed stereo capture."

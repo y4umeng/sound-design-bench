@@ -1,0 +1,19 @@
+id = "t1_05_reese_bass_morph"
+title = "Evolving Stereo Reese Bass with Quadrature Sweeps"
+description = "Glided 4-note DnB Reese bassline combining 4 detuned sawtooth oscillators, quadrature LFO resonant filter sweeps, clean sub-sine anchor, and tanh drive."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 4.0
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "subtractive",
+    "reese-bass",
+    "lfo",
+    "distortion",
+    "glide",
+    "stereo",
+]
+hints = []

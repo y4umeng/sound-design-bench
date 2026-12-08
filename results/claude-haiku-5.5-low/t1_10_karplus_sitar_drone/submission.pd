@@ -1,0 +1,18 @@
+#N canvas 0 50 520 300 12;
+#X obj 40 30 inlet;
+#X obj 40 60 metro 1000;
+#X msg 40 90 1 3 \, 0 800 3;
+#X obj 40 120 vline~;
+#X obj 200 120 osc~ 65.5;
+#X obj 200 150 *~;
+#X obj 200 180 *~ 0.3;
+#X obj 200 210 outlet~;
+#X obj 260 210 outlet~;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;
+#X connect 4 0 5 0;
+#X connect 3 0 5 1;
+#X connect 5 0 6 0;
+#X connect 6 0 7 0;
+#X connect 6 0 8 0;

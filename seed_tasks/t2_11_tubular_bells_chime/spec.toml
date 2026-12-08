@@ -1,0 +1,21 @@
+id = "t2_11_tubular_bells_chime"
+title = "Orchestral Tubular Bells Chime"
+description = "Wide stereo orchestral tubular bell C3 rawhide-hammer strike with piercing strike-tone partials, brass tube resonance, and long beating cathedral decay."
+tier = "tier-2"
+difficulty = "medium"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "bells", "chimes", "idiophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C3_f_rr1.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tubular%20Bells%201/chimes_C3_f_rr1.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 0.00
+notes = "Orchestral tubular bells C3 forte."

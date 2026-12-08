@@ -1,0 +1,21 @@
+id = "t2_14_wooden_door_creak"
+title = "Creaking Wooden Door Hinge"
+description = "Real-world stick-slip friction of a heavy wooden door hinge swinging slowly, producing irregular impulse trains and resonant woody vocal-like formants."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.00
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["foley", "wood", "creak", "friction", "real-world"]
+hints = []
+
+[source]
+repository = "karolpiczak/ESC-50"
+original_file = "audio/1-51805-A-33.wav"
+url = "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-51805-A-33.wav"
+license = "CC0-1.0"
+author = "kyles (Freesound #51805 via ESC-50)"
+trim_start_sec = 0.00
+notes = "ESC-50 door_wood_creaks clip verified [CC0] in upstream LICENSE."

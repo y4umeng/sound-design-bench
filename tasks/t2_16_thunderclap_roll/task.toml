@@ -1,0 +1,65 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t2-16-thunderclap-roll"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "Outdoor thunderstorm recording featuring a sharp broadband lightning crack transitioning into deep, undulating sub-bass atmospheric rumble."
+keywords = [
+    "ambient",
+    "audio",
+    "nature",
+    "puredata",
+    "real-world",
+    "sound-design",
+    "thunder",
+    "tier-2",
+    "weather",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "hard"
+tier = "tier-2"
+engine = "puredata"
+duration_sec = 4.0
+sample_rate = 48000
+tags = [
+    "ambient",
+    "audio",
+    "nature",
+    "puredata",
+    "real-world",
+    "sound-design",
+    "thunder",
+    "tier-2",
+    "weather",
+]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

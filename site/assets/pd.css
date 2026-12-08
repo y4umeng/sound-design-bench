@@ -194,6 +194,10 @@ table.lb { border-collapse: collapse; width: 100%; }
 .task-card { border-top: 1px solid var(--ink); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 .task-card .head { display: flex; gap: 10px; align-items: flex-start; }
 .task-card .meta { color: var(--mute); }
+.task-card .prov { font-size: 11px; line-height: 15px; }
+.task-card .prov a { text-decoration: underline; }
+.task-card .prov a:hover { color: var(--sel); }
+.filter-bar { gap: 8px 10px; }
 .minis { display: flex; flex-direction: column; gap: 3px; }
 .minis a { display: flex; gap: 8px; text-decoration: none; align-items: center; }
 .minis a:hover { color: var(--sel); }
@@ -216,8 +220,8 @@ table.lb { border-collapse: collapse; width: 100%; }
 .metrics .total { font-weight: 700; }
 
 /* ---------- task tabs ---------- */
-.tabs { display: flex; flex-wrap: wrap; gap: 14px 12px; }
-.tabs .o { display: inline-flex; gap: 8px; align-items: center; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px 10px; max-height: 184px; overflow-y: auto; padding: 2px 0; }
+.tabs .o { display: inline-flex; gap: 6px; align-items: center; }
 .tabs .o .sc { color: var(--mute); }
 .tabs .o.sel .sc { color: var(--sel); }
 

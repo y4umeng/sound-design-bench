@@ -1,0 +1,65 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t2-21-civil-defense-siren"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "Real-world mechanical civil defense siren spinning up and wailing across resonant outdoor reflections with rich brassy overtones and motor whine."
+keywords = [
+    "audio",
+    "machine",
+    "mechanical",
+    "puredata",
+    "real-world",
+    "siren",
+    "sound-design",
+    "sweep",
+    "tier-2",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "medium"
+tier = "tier-2"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+tags = [
+    "audio",
+    "machine",
+    "mechanical",
+    "puredata",
+    "real-world",
+    "siren",
+    "sound-design",
+    "sweep",
+    "tier-2",
+]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

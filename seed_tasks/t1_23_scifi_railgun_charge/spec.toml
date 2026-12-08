@@ -1,0 +1,19 @@
+id = "t1_23_scifi_railgun_charge"
+title = "Multi-Stage Sci-Fi Railgun Charge & Discharge"
+description = "3-stage sci-fi energy weapon transitioning from an AM-pulsed rising turbine whine into a distorted sub-bass plasma discharge crack and metallic cooldown."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "sfx",
+    "sci-fi",
+    "multi-stage",
+    "sub-drop",
+    "distortion",
+    "stereo",
+]
+hints = []

@@ -1,0 +1,27 @@
+{
+  "task_id": "t2_06_tamtam_gong_bloom",
+  "engine": "puredata",
+  "tier": "tier-2",
+  "difficulty": "hard",
+  "duration_sec": 4.0,
+  "sample_rate": 48000,
+  "target_source": "file",
+  "has_oracle": false,
+  "budget": {
+    "max_total_bytes": 131072,
+    "max_objects": 400,
+    "max_array_floats": 512,
+    "max_numeric_literals": 2048,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 12
+  },
+  "source": {
+    "repository": "sgossner/VCSL",
+    "original_file": "Idiophones/Struck Idiophones/Gong 1/gong_fff.wav",
+    "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Gong%201/gong_fff.wav",
+    "license": "CC0-1.0",
+    "author": "Versilian Studios LLC (VCSL)",
+    "trim_start_sec": 0.0,
+    "notes": "Orchestral gong fff strike."
+  }
+}

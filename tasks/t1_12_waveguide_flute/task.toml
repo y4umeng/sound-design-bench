@@ -1,0 +1,65 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t1-12-waveguide-flute"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "3-note legato physical-modeled flute combining breath turbulence jet, cubic nonlinear embouchure reflection, block-1 bore waveguide, chiff, vibrato, and hall tail."
+keywords = [
+    "audio",
+    "flute",
+    "physical-modeling",
+    "puredata",
+    "sound-design",
+    "stereo",
+    "tier-1",
+    "vibrato",
+    "waveguide",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "hard"
+tier = "tier-1"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+tags = [
+    "audio",
+    "flute",
+    "physical-modeling",
+    "puredata",
+    "sound-design",
+    "stereo",
+    "tier-1",
+    "vibrato",
+    "waveguide",
+]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

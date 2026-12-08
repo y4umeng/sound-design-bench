@@ -1,0 +1,65 @@
+schema_version = "1.4"
+artifacts = [
+    "/workspace/submission.pd",
+    "/workspace/subpatches",
+]
+
+[task]
+name = "sound-design-bench/t1-14-dub-techno-chord"
+authors = [
+    { name = "Sound Design Bench" },
+]
+description = "Resonant minor-7th chord stab feeding a pitch-drifting tape-style stereo ping-pong delay with progressive bandpass feedback saturation and noise haze."
+keywords = [
+    "audio",
+    "chord",
+    "dub",
+    "modulation",
+    "puredata",
+    "sound-design",
+    "stereo",
+    "tape-delay",
+    "tier-1",
+]
+
+[metadata]
+category = "sound-design"
+difficulty = "hard"
+tier = "tier-1"
+engine = "puredata"
+duration_sec = 4.0
+sample_rate = 48000
+tags = [
+    "audio",
+    "chord",
+    "dub",
+    "modulation",
+    "puredata",
+    "sound-design",
+    "stereo",
+    "tape-delay",
+    "tier-1",
+]
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+cpus = 2
+memory_mb = 2048
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "separate"
+
+[verifier.environment]
+build_timeout_sec = 300.0
+os = "linux"
+workdir = "/workspace"
+network_mode = "public"
+cpus = 2
+memory_mb = 2048

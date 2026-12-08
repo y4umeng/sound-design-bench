@@ -1,0 +1,22 @@
+# Harbor job configuration for Sound Design Bench v2 (50 tasks): Claude Haiku 5.5 (low)
+# Usage:
+#   export OPENROUTER_API_KEY=...
+#   harbor run -c harbor_configs/v2_claude_haiku55_low.yaml
+
+jobs_dir: jobs
+job_name: v2_claude_haiku55_low
+n_concurrent_trials: 3
+verifier_timeout_multiplier: 4.0
+retry:
+  max_retries: 2
+  min_wait_sec: 5.0
+  max_wait_sec: 60.0
+environment:
+  type: docker
+agents:
+  - name: terminus-2
+    model_name: openrouter/anthropic/claude-haiku-5.5
+    kwargs:
+      reasoning_effort: low
+datasets:
+  - path: tasks

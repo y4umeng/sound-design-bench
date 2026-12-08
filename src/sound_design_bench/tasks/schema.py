@@ -21,6 +21,18 @@ class NetworkProfile(StrEnum):
     ALLOWLIST = "allowlist"
 
 
+class SourceProvenance(BaseModel):
+    """License and origin provenance for externally sourced Tier 2 audio clips."""
+
+    repository: str
+    original_file: str
+    url: str
+    license: str
+    author: str = ""
+    trim_start_sec: float = 0.0
+    notes: str = ""
+
+
 class SeedTaskSpec(BaseModel):
     """Authoring specification stored in seed_tasks/<task_id>/spec.toml."""
 
@@ -33,11 +45,13 @@ class SeedTaskSpec(BaseModel):
     duration_sec: float = Field(gt=0.2, le=30.0)
     sample_rate: int = 48_000
     target_source: Literal["oracle", "generator", "file"] = "oracle"
+    blind_instruction: bool = True
     tags: list[str] = Field(default_factory=list)
     hints: list[str] = Field(default_factory=list)
     agent_timeout_sec: float = 1800.0
     verifier_timeout_sec: float = 120.0
     budget: PatchBudget = Field(default_factory=PatchBudget)
+    source: SourceProvenance | None = None
 
     @property
     def harbor_slug(self) -> str:

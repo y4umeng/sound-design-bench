@@ -1,0 +1,477 @@
+[
+  {
+    "id": "t2_01_steinway_piano",
+    "title": "Steinway B Grand Piano Sustain",
+    "description": "Close-miked stereo acoustic Steinway B grand piano C3 forte sustain with felt hammer attack, stretched harmonic inharmonicity, and sympathetic soundboard bloom.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["acoustic", "piano", "chordophone", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 40.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Chordophones/Zithers/Grand Piano, Steinway B/Sus/JHPiano_Sus_Close_C3_vl3_rr1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Grand%20Piano%2C%20Steinway%20B/Sus/JHPiano_Sus_Close_C3_vl3_rr1.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "Close stereo pair, C3 velocity layer 3."
+    }
+  },
+  {
+    "id": "t2_02_concert_harp",
+    "title": "Concert Harp Plucked Sustain",
+    "description": "Stereo acoustic concert harp A2 forte finger pluck with crisp gut-string transient, warm body resonance, and slowly beating sympathetic overtones.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["acoustic", "harp", "plucked", "chordophone", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 40.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_f1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Composite%20Chordophones/Concert%20Harp/KSHarp_A2_f1.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "Concert harp A2 forte recording."
+    }
+  },
+  {
+    "id": "t2_03_tenor_sax_vibrato",
+    "title": "Tenor Saxophone Vibrato Swell",
+    "description": "Expressive stereo tenor saxophone sustained A#2 note with reedy chiff onset, warm conical-bore formants, and natural jaw vibrato.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["acoustic", "saxophone", "reed", "aerophone", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 5.0,
+    "fade_out_ms": 40.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Aerophones/Reed Aerophones/Tenor Saxophone/Vibrato/BrettTenor_Vib_Main_A#2_var4.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Reed%20Aerophones/Tenor%20Saxophone/Vibrato/BrettTenor_Vib_Main_A%232_var4.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "Tenor saxophone vibrato take, A#2."
+    }
+  },
+  {
+    "id": "t2_04_didgeridoo_drone",
+    "title": "Didgeridoo Vocalized Phrase",
+    "description": "Stereo acoustic didgeridoo phrase combining low lip-reed fundamental buzz with rhythmic vocal-tract formant articulations and nasal overtone sweeps.",
+    "difficulty": "hard",
+    "duration_sec": 4.0,
+    "tags": ["acoustic", "didgeridoo", "formant", "aerophone", "real-world", "stereo"],
+    "trim_start_sec": 4.0,
+    "fade_in_ms": 25.0,
+    "fade_out_ms": 45.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Phrase1_Main.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Lip%20Aerophones/Didgeridoo/Didgeridoo1_Phrase1_Main.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "4.0s active phrase excerpt starting at 4.0s."
+    }
+  },
+  {
+    "id": "t2_05_bowed_psaltery",
+    "title": "Bowed Psaltery Sustained D4",
+    "description": "Stereo rosin-bowed psaltery zither long bow on D4 with delicate bow-hair scratch, bright metallic string partials, and slow pressure swells.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["acoustic", "bowed", "psaltery", "chordophone", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 5.0,
+    "fade_out_ms": 40.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Chordophones/Zithers/Psaltery, Bowed and Plucked/LongBow/BowedPsaltery_D4_Main_LongBow_rr1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Chordophones/Zithers/Psaltery%2C%20Bowed%20and%20Plucked/LongBow/BowedPsaltery_D4_Main_LongBow_rr1.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "Long bow D4 main stereo pair."
+    }
+  },
+  {
+    "id": "t2_06_tamtam_gong_bloom",
+    "title": "Orchestral Tam-Tam Gong Bloom",
+    "description": "Stereo fortississimo orchestral tam-tam strike with deep initial mallet thump followed by nonlinear bronze mode coupling and shimmering broadband wash.",
+    "difficulty": "hard",
+    "duration_sec": 4.0,
+    "tags": ["acoustic", "gong", "percussion", "idiophone", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 50.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Idiophones/Struck Idiophones/Gong 1/gong_fff.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Gong%201/gong_fff.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "Orchestral gong fff strike."
+    }
+  },
+  {
+    "id": "t2_07_rubbed_wine_glass",
+    "title": "Friction Wine Glass Sustain",
+    "description": "Stereo wet-finger rubbed crystal wine glass F#4 with crystalline beating doublets, gentle rotational amplitude modulation, and delicate rim friction.",
+    "difficulty": "medium",
+    "duration_sec": 3.5,
+    "tags": ["acoustic", "glass", "friction", "idiophone", "real-world", "stereo"],
+    "trim_start_sec": 9.0,
+    "fade_in_ms": 30.0,
+    "fade_out_ms": 45.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass2_F#4_Fast_1_Main.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Friction%20Idiophones/Wine%20Glasses/Sustains/Fast/glass2_F%234_Fast_1_Main.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "3.5s active excerpt starting at 9.0s."
+    }
+  },
+  {
+    "id": "t2_08_mbira_buzz_tine",
+    "title": "Zimbabwean Mbira Buzz-Tine Pluck",
+    "description": "Stereo plucked Zimbabwean Mbira dzaVadzimu A2 steel tine with sharp thumb-nail click, inharmonic metal mode decay, and rattling bottle-cap snare buzz.",
+    "difficulty": "hard",
+    "duration_sec": 3.0,
+    "tags": ["acoustic", "mbira", "plucked", "idiophone", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 35.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Idiophones/Plucked Idiophones/Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B/MBira4_pluck_Main_A2_4_50_100_rr2.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Plucked%20Idiophones/Mbira%20dzaVadzimu%20Nyamaropa%2C%20Zimbabwe%2C%20Low%20B/MBira4_pluck_Main_A2_4_50_100_rr2.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "Mbira dzaVadzimu A2 tine pluck with acoustic buzzer."
+    }
+  },
+  {
+    "id": "t2_09_crash_cymbal_wash",
+    "title": "17-Inch Crash Cymbal Wash",
+    "description": "Wide stereo 17-inch bronze crash cymbal stick strike with explosive transient splatter, dense metallic inharmonic partials, and long sizzling shimmer decay.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["acoustic", "cymbal", "percussion", "metal", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 45.0,
+    "source": {
+      "repository": "stargatedaw/stargate-sample-pack",
+      "original_file": "stargate-sample-pack/karoryfer/cymbals/crash_BRD_17.wav",
+      "url": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/main/stargate-sample-pack/karoryfer/cymbals/crash_BRD_17.wav",
+      "license": "CC0-1.0",
+      "author": "Karoryfer Samples (via stargate-sample-pack)",
+      "notes": "17-inch crash cymbal stereo overhead capture."
+    }
+  },
+  {
+    "id": "t2_10_timpani_roll",
+    "title": "Orchestral Timpani Roll",
+    "description": "Stereo orchestral kettledrum mallet roll with rapid micro-timed felt impacts, booming pitched calfskin membrane resonances, and hall ambience.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["acoustic", "timpani", "percussion", "membranophone", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 5.0,
+    "fade_out_ms": 40.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Membranophones/Struck Membranophones/Timpani 1/Roll/Timpani2_Roll_v5_rr1_Sum.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Membranophones/Struck%20Membranophones/Timpani%201/Roll/Timpani2_Roll_v5_rr1_Sum.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "Timpani roll velocity 5 summed stereo capture."
+    }
+  },
+  {
+    "id": "t2_11_tubular_bells_chime",
+    "title": "Orchestral Tubular Bells Chime",
+    "description": "Wide stereo orchestral tubular bell C3 rawhide-hammer strike with piercing strike-tone partials, brass tube resonance, and long beating cathedral decay.",
+    "difficulty": "medium",
+    "duration_sec": 3.5,
+    "tags": ["acoustic", "bells", "chimes", "idiophone", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 45.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C3_f_rr1.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Tubular%20Bells%201/chimes_C3_f_rr1.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "Orchestral tubular bells C3 forte."
+    }
+  },
+  {
+    "id": "t2_12_bowed_vibraphone",
+    "title": "Bowed Vibraphone Harmonic Bloom",
+    "description": "Stereo contrabass-bowed aluminum vibraphone bar D4 swelling slowly from delicate rosin friction into a pure, hovering glassy tone.",
+    "difficulty": "medium",
+    "duration_sec": 3.5,
+    "tags": ["acoustic", "vibraphone", "bowed", "idiophone", "real-world", "stereo"],
+    "trim_start_sec": 0.5,
+    "fade_in_ms": 25.0,
+    "fade_out_ms": 45.0,
+    "source": {
+      "repository": "sgossner/VCSL",
+      "original_file": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav",
+      "url": "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav",
+      "license": "CC0-1.0",
+      "author": "Versilian Studios LLC (VCSL)",
+      "notes": "Bowed vibraphone D4, trimmed 0.5s to active bloom."
+    }
+  },
+  {
+    "id": "t2_13_glass_shatter",
+    "title": "Glass Shatter & Falling Shards",
+    "description": "Real-world glass breakage impulse followed by a chaotic cascade of high-frequency tinkling shards bouncing and settling across a hard surface.",
+    "difficulty": "hard",
+    "duration_sec": 2.5,
+    "tags": ["foley", "glass", "shatter", "transient", "real-world"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 30.0,
+    "source": {
+      "repository": "karolpiczak/ESC-50",
+      "original_file": "audio/3-203375-A-39.wav",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/3-203375-A-39.wav",
+      "license": "CC0-1.0",
+      "author": "C_Rogers (Freesound #203375 via ESC-50)",
+      "notes": "ESC-50 glass_breaking clip verified [CC0] in upstream LICENSE."
+    }
+  },
+  {
+    "id": "t2_14_wooden_door_creak",
+    "title": "Creaking Wooden Door Hinge",
+    "description": "Real-world stick-slip friction of a heavy wooden door hinge swinging slowly, producing irregular impulse trains and resonant woody vocal-like formants.",
+    "difficulty": "hard",
+    "duration_sec": 3.0,
+    "tags": ["foley", "wood", "creak", "friction", "real-world"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 5.0,
+    "fade_out_ms": 35.0,
+    "source": {
+      "repository": "karolpiczak/ESC-50",
+      "original_file": "audio/1-51805-A-33.wav",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-51805-A-33.wav",
+      "license": "CC0-1.0",
+      "author": "kyles (Freesound #51805 via ESC-50)",
+      "notes": "ESC-50 door_wood_creaks clip verified [CC0] in upstream LICENSE."
+    }
+  },
+  {
+    "id": "t2_15_spinning_metal_lid",
+    "title": "Spinning Metal Lid Wobble",
+    "description": "Found-sound recording of a metal lid spinning and wobbling on a hard surface (Euler's disk effect) with accelerating metallic clatter pitch and resonant ring.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["foley", "metal", "spin", "physical", "real-world"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 5.0,
+    "fade_out_ms": 35.0,
+    "source": {
+      "repository": "stargatedaw/stargate-sample-pack",
+      "original_file": "stargate-sample-pack/fugue-state-audio/found-sounds/lid-swirl.wav",
+      "url": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/main/stargate-sample-pack/fugue-state-audio/found-sounds/lid-swirl.wav",
+      "license": "CC0-1.0",
+      "author": "Fugue State Audio (via stargate-sample-pack)",
+      "notes": "Found-sound spinning metal lid."
+    }
+  },
+  {
+    "id": "t2_16_thunderclap_roll",
+    "title": "Rolling Thunderstorm Clap",
+    "description": "Outdoor thunderstorm recording featuring a sharp broadband lightning crack transitioning into deep, undulating sub-bass atmospheric rumble.",
+    "difficulty": "hard",
+    "duration_sec": 4.0,
+    "tags": ["nature", "weather", "thunder", "ambient", "real-world"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 10.0,
+    "fade_out_ms": 50.0,
+    "source": {
+      "repository": "karolpiczak/ESC-50",
+      "original_file": "audio/4-161519-A-19.wav",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-161519-A-19.wav",
+      "license": "CC0-1.0",
+      "author": "daveincamas (Freesound #161519 via ESC-50)",
+      "notes": "ESC-50 thunderstorm clip verified [CC0] in upstream LICENSE."
+    }
+  },
+  {
+    "id": "t2_17_pouring_water",
+    "title": "Water Pouring Into Glass",
+    "description": "Real-world stream of water pouring into a filling glass vessel, combining bubbly turbulent splashes with a steadily rising Helmholtz cavity resonance.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["nature", "water", "liquid", "foley", "real-world"],
+    "trim_start_sec": 0.5,
+    "fade_in_ms": 20.0,
+    "fade_out_ms": 40.0,
+    "source": {
+      "repository": "karolpiczak/ESC-50",
+      "original_file": "audio/1-50625-A-17.wav",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-50625-A-17.wav",
+      "license": "CC0-1.0",
+      "author": "vibe_crc (Freesound #50625 via ESC-50)",
+      "notes": "ESC-50 pouring_water clip verified [CC0] in upstream LICENSE; trimmed 0.5s."
+    }
+  },
+  {
+    "id": "t2_18_songbird_trill",
+    "title": "Song Thrush Melodic Call",
+    "description": "Outdoor field recording of a song thrush delivering crisp, frequency-modulated syrinx chirps and whistled trills against quiet forest air.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["nature", "bioacoustic", "bird", "chirp", "real-world"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 10.0,
+    "fade_out_ms": 35.0,
+    "source": {
+      "repository": "karolpiczak/ESC-50",
+      "original_file": "audio/2-122616-A-14.wav",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-122616-A-14.wav",
+      "license": "CC0-1.0",
+      "author": "urupin (Freesound #122616 via ESC-50)",
+      "notes": "ESC-50 chirping_birds clip verified [CC0] in upstream LICENSE."
+    }
+  },
+  {
+    "id": "t2_19_rooster_crow",
+    "title": "Rooster Morning Crow",
+    "description": "Real-world bioacoustic rooster crow with formant-rich vocal harmonics, rapid multi-syllable pitch leaps, and a long falling final wail.",
+    "difficulty": "hard",
+    "duration_sec": 3.0,
+    "tags": ["nature", "bioacoustic", "rooster", "vocal", "real-world"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 10.0,
+    "fade_out_ms": 35.0,
+    "source": {
+      "repository": "karolpiczak/ESC-50",
+      "original_file": "audio/1-27724-A-1.wav",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-27724-A-1.wav",
+      "license": "CC0-1.0",
+      "author": "philippe b (Freesound #27724 via ESC-50)",
+      "notes": "ESC-50 rooster clip verified [CC0] in upstream LICENSE."
+    }
+  },
+  {
+    "id": "t2_20_fireworks_burst",
+    "title": "Fireworks Explosion & Crackle",
+    "description": "Outdoor pyrotechnic recording capturing a booming aerial shell detonation followed by scattered sparkling crackles and echoing low-end tail.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["foley", "fireworks", "explosion", "crackle", "real-world"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 5.0,
+    "fade_out_ms": 40.0,
+    "source": {
+      "repository": "karolpiczak/ESC-50",
+      "original_file": "audio/2-117615-A-48.wav",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/2-117615-A-48.wav",
+      "license": "CC0-1.0",
+      "author": "soundmary (Freesound #117615 via ESC-50)",
+      "notes": "ESC-50 fireworks clip verified [CC0] in upstream LICENSE."
+    }
+  },
+  {
+    "id": "t2_21_civil_defense_siren",
+    "title": "Civil Defense Air-Raid Siren",
+    "description": "Real-world mechanical civil defense siren spinning up and wailing across resonant outdoor reflections with rich brassy overtones and motor whine.",
+    "difficulty": "medium",
+    "duration_sec": 3.5,
+    "tags": ["machine", "siren", "sweep", "mechanical", "real-world"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 10.0,
+    "fade_out_ms": 40.0,
+    "source": {
+      "repository": "karolpiczak/ESC-50",
+      "original_file": "audio/1-54084-A-42.wav",
+      "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-54084-A-42.wav",
+      "license": "CC0-1.0",
+      "author": "guitarguy1985 (Freesound #54084 via ESC-50)",
+      "notes": "ESC-50 siren clip verified [CC0] in upstream LICENSE."
+    }
+  },
+  {
+    "id": "t2_22_guitar_whammy_dive",
+    "title": "Electric Guitar Whammy Divebomb",
+    "description": "Wide stereo high-gain distorted electric guitar harmonic pinch plunging sharply via tremolo whammy bar into growling sub-octave saturation.",
+    "difficulty": "hard",
+    "duration_sec": 2.2,
+    "tags": ["instrument", "guitar", "distortion", "pitch-dive", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 30.0,
+    "source": {
+      "repository": "stargatedaw/stargate-sample-pack",
+      "original_file": "stargate-sample-pack/fugue-state-audio/guitar-fx/a-dive1.wav",
+      "url": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/main/stargate-sample-pack/fugue-state-audio/guitar-fx/a-dive1.wav",
+      "license": "CC0-1.0",
+      "author": "Fugue State Audio (via stargate-sample-pack)",
+      "notes": "Stereo high-gain guitar divebomb (full 2.2s body)."
+    }
+  },
+  {
+    "id": "t2_23_cinematic_metal_hit",
+    "title": "Cinematic Massive Metal Impact",
+    "description": "Stereo trailer-grade layered metallic impact combining a seismic sub-bass slam, clangorous anvil transients, and a dark reverberant metallic ringout.",
+    "difficulty": "hard",
+    "duration_sec": 3.0,
+    "tags": ["sfx", "cinematic", "impact", "metal", "real-world", "stereo"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 35.0,
+    "source": {
+      "repository": "wyzowl/sfx-kit",
+      "original_file": "sounds/cinematic-hits/cinematic-metal-massive.wav",
+      "url": "https://raw.githubusercontent.com/wyzowl/sfx-kit/main/sounds/cinematic-hits/cinematic-metal-massive.wav",
+      "license": "CC0-1.0",
+      "author": "Wyzowl SFX Kit",
+      "notes": "Cinematic massive metallic impact."
+    }
+  },
+  {
+    "id": "t2_24_cinematic_sub_drop",
+    "title": "Cinematic Sub-Bass Pitch Drop",
+    "description": "Heavy studio bass drop with punchy low-mid click transient sweeping smoothly down into rattling sub-harmonic rumble and resonant decay.",
+    "difficulty": "medium",
+    "duration_sec": 3.5,
+    "tags": ["sfx", "cinematic", "sub-bass", "drop", "real-world"],
+    "trim_start_sec": 0.0,
+    "fade_in_ms": 2.0,
+    "fade_out_ms": 40.0,
+    "source": {
+      "repository": "wyzowl/sfx-kit",
+      "original_file": "sounds/booms-and-bass/bass-sub-drop-long.wav",
+      "url": "https://raw.githubusercontent.com/wyzowl/sfx-kit/main/sounds/booms-and-bass/bass-sub-drop-long.wav",
+      "license": "CC0-1.0",
+      "author": "Wyzowl SFX Kit",
+      "notes": "Long cinematic sub-bass drop."
+    }
+  },
+  {
+    "id": "t2_25_cyborganic_sci_fi",
+    "title": "Cyborganic Evolving Texture",
+    "description": "Stereo studio sci-fi soundscape blending gritty vocal-like modulated resonances, metallic granular ripples, and dark undulating harmonic swells.",
+    "difficulty": "hard",
+    "duration_sec": 3.5,
+    "tags": ["sfx", "sci-fi", "texture", "modulated", "real-world", "stereo"],
+    "trim_start_sec": 52.0,
+    "fade_in_ms": 30.0,
+    "fade_out_ms": 45.0,
+    "source": {
+      "repository": "stargatedaw/stargate-sample-pack",
+      "original_file": "stargate-sample-pack/fugue-state-audio/synth-fx/cyborganic.wav",
+      "url": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/main/stargate-sample-pack/fugue-state-audio/synth-fx/cyborganic.wav",
+      "license": "CC0-1.0",
+      "author": "Fugue State Audio (via stargate-sample-pack)",
+      "notes": "3.5s active stereo excerpt starting at 52.0s."
+    }
+  }
+]

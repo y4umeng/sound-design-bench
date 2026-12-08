@@ -30,12 +30,12 @@ The static AST linter audits `submission.pd` (and `subpatches/*.pd`) before rend
 - **No dynamic patching:** Escaped semicolon messages (`\;`) targeting `pd` / `pd-*` / `_sdb*` or invoking `obj`/`msg`/`connect`/`quit`/`read`/`write` are blocked.
 - **No paths or audio file references:** Tokens with `/`, `..`, or `.wav`/`.flac`/`.mp3` are blocked.
 - **Anti-smuggling complexity budgets:**
-  - Max total size: **64 KB**
-  - Max objects (`#X obj`): **250**
+  - Max total size: **128 KB** (`131,072` bytes)
+  - Max objects (`#X obj`): **400**
   - Max inline `#A` array floats: **512** (enough for single-cycle custom wavetables; blocks raw PCM embedding)
-  - Max numeric literals across `#X msg` + `#A`: **1,024**
+  - Max numeric literals across `#X msg` + `#A`: **2,048**
   - Max total array samples: **262,144**
-  - Max files in `subpatches/`: **8**
+  - Max files in `subpatches/`: **12**
 
 ## 4. Pure Data File Syntax Essentials
 
@@ -65,14 +65,14 @@ Every record ends with a semicolon `;`. Object indices for `#X connect` are **0-
 
 ## 5. Essential Pd-Vanilla Synthesis Objects
 
-- **Oscillators & Noise:** `osc~` (cosine wave), `phasor~` (0..1 sawtooth; convert to bipolar `[-1, 1]` via `*~ 2` → `-~ 1`), `noise~` (white noise in `[-1, 1]`), `cos~` (takes phase in cycles `[0, 1]`, ideal for FM phase modulation!).
+- **Oscillators & Noise:** `osc~` (cosine wave), `phasor~` (0..1 sawtooth; convert to bipolar `[-1, 1]` via `*~ 2` → `-~ 1`), `noise~` (white noise in `[-1, 1]`), `cos~` (takes phase in cycles `[0, 1]`, ideal for FM phase modulation and sinusoidal wavefolding!).
 - **Filters:**
   - `lop~ <hz>` (1-pole 6 dB/oct lowpass; cascade two or three for steeper rolloff)
   - `hip~ <hz>` (1-pole highpass, also useful as DC blocker `hip~ 5`)
-  - `bp~ <hz> <Q>` (constant-gain bandpass)
+  - `bp~ <hz> <Q>` (constant-gain bandpass; great for modal synthesis banks)
   - `vcf~ <Q>` (voltage-controlled resonant bandpass/lowpass! Signal cutoff frequency on middle inlet; outlet 0 = resonant bandpass, outlet 1 = resonant lowpass-like quadrature!)
-  - `biquad~` / `rpole~` / `rzero~` / `cpole~` / `czero~` (custom filters & comb/allpass structures)
-- **Envelopes & Control:** `vline~` (subsample-accurate multi-segment ramps), `line~`, `delay` / `del`, `metro`, `trigger` / `t b f`, `moses`, `select` / `sel`, `pipe`, `mtof`, `mtof~`, `dbtorms`.
-- **Delays & Feedback:** `delwrite~ $0-buf <ms>`, `delread~ $0-buf <ms>`, `delread4~ $0-buf <ms>` (4-point cubic interpolated variable delay for chorus, flanger, Doppler, Karplus-Strong), `vd~ $0-buf`.
-- **Audio Math & Waveshaping:** `+~`, `-~`, `*~`, `/~`, `clip~ -1 1`, `expr~ tanh($v1 * 2.5)`, `pow~`, `exp~`, `abs~`, `min~`, `max~`.
-- **Subpatches:** Inline subpatch `#N canvas ...; ...; #X restore <x> <y> pd my_voice;` keeps complex patches modular and easy to reason about. Use `$0-name` for local send/receive/delay names.
+  - `biquad~` / `rpole~` / `rzero~` / `cpole~` / `czero~` (custom filters, allpass phasers & comb resonators)
+- **Envelopes & Control:** `vline~` (subsample-accurate multi-segment ramps), `line~`, `delay` / `del`, `metro`, `trigger` / `t b f`, `moses`, `select` / `sel`, `pipe`, `mtof`, `mtof~`, `dbtorms`, `random` (send `seed <N>` at `t=0` for determinism).
+- **Delays, Waveguides & Feedback:** `delwrite~ $0-buf <ms>`, `delread~ $0-buf <ms>`, `delread4~ $0-buf <ms>` (4-point cubic interpolated variable delay for chorus, flanger, Doppler/Leslie, Karplus-Strong waveguides, and FDN reverbs), `vd~ $0-buf`. Note: short waveguide delays (`< 1.33 ms`) require placing the feedback loop inside a subpatch with `[block~ 1]` if sub-block delay times are needed.
+- **Audio Math & Waveshaping:** `+~`, `-~`, `*~`, `/~`, `clip~ -1 1`, `expr~ tanh($v1 * 2.5)`, `samphold~`, `pow~`, `exp~`, `abs~`, `min~`, `max~`.
+- **Subpatches & Polyphony:** Inline subpatch `#N canvas ...; ...; #X restore <x> <y> pd my_voice;` or reusable abstractions in `/workspace/subpatches/<name>.pd` (including `[clone <abstraction> <N>]` for polyphony) keep complex patches modular and easy to reason about. Use `$0-name` for local send/receive/delay names.

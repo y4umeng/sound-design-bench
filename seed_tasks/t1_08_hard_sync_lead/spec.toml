@@ -1,0 +1,18 @@
+id = "t1_08_hard_sync_lead"
+title = "Oscillator Hard-Sync Lead Solo with Stereo Echo"
+description = "Expressive 4-note hard-sync synth lead using master/slave phase wrapping, decaying sync ratio envelopes, vibrato, overdrive, and stereo ping-pong delay."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "hard-sync",
+    "lead",
+    "melody",
+    "vibrato",
+    "stereo-delay",
+]
+hints = []

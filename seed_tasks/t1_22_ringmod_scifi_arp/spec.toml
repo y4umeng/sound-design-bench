@@ -1,0 +1,17 @@
+id = "t1_22_ringmod_scifi_arp"
+title = "Sweeping Ring-Modulator Sci-Fi Arpeggio"
+description = "Fast 12-step retro-futuristic arpeggio ring-modulated by an independently sweeping carrier oscillator with damped stereo ping-pong echo."
+tier = "tier-1"
+difficulty = "medium"
+engine = "puredata"
+duration_sec = 3.0
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "ring-mod",
+    "arpeggio",
+    "sci-fi",
+    "stereo-delay",
+]
+hints = []

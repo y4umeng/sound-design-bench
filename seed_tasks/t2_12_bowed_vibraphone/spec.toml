@@ -1,0 +1,21 @@
+id = "t2_12_bowed_vibraphone"
+title = "Bowed Vibraphone Harmonic Bloom"
+description = "Stereo contrabass-bowed aluminum vibraphone bar D4 swelling slowly from delicate rosin friction into a pure, hovering glassy tone."
+tier = "tier-2"
+difficulty = "medium"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "vibraphone", "bowed", "idiophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 0.50
+notes = "Bowed vibraphone D4, trimmed 0.5s to active bloom."

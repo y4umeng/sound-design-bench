@@ -179,7 +179,7 @@ export class LivePatch {
 
   async load() {
     const pd = await this.boot();
-    await pd.load({ 'main.pd': this.harnessRuntime, 'submission.pd': this.runtimeSource }, 'main.pd');
+    await pd.load({ ...(this.subpatches || {}), 'main.pd': this.harnessRuntime, 'submission.pd': this.runtimeSource }, 'main.pd');
     this.loaded = true;
     this.atomValues.clear();
   }

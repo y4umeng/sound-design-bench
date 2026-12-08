@@ -1,0 +1,21 @@
+id = "t2_23_cinematic_metal_hit"
+title = "Cinematic Massive Metal Impact"
+description = "Stereo trailer-grade layered metallic impact combining a seismic sub-bass slam, clangorous anvil transients, and a dark reverberant metallic ringout."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.00
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["sfx", "cinematic", "impact", "metal", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "wyzowl/sfx-kit"
+original_file = "sounds/cinematic-hits/cinematic-metal-massive.wav"
+url = "https://raw.githubusercontent.com/wyzowl/sfx-kit/main/sounds/cinematic-hits/cinematic-metal-massive.wav"
+license = "CC0-1.0"
+author = "Wyzowl SFX Kit"
+trim_start_sec = 0.00
+notes = "Cinematic massive metallic impact."

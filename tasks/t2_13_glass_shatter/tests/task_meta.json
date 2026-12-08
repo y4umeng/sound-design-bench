@@ -1,0 +1,27 @@
+{
+  "task_id": "t2_13_glass_shatter",
+  "engine": "puredata",
+  "tier": "tier-2",
+  "difficulty": "hard",
+  "duration_sec": 2.5,
+  "sample_rate": 48000,
+  "target_source": "file",
+  "has_oracle": false,
+  "budget": {
+    "max_total_bytes": 131072,
+    "max_objects": 400,
+    "max_array_floats": 512,
+    "max_numeric_literals": 2048,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 12
+  },
+  "source": {
+    "repository": "karolpiczak/ESC-50",
+    "original_file": "audio/3-203375-A-39.wav",
+    "url": "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/3-203375-A-39.wav",
+    "license": "CC0-1.0",
+    "author": "C_Rogers (Freesound #203375 via ESC-50)",
+    "trim_start_sec": 0.0,
+    "notes": "ESC-50 glass_breaking clip verified [CC0] in upstream LICENSE."
+  }
+}

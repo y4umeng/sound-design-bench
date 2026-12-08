@@ -1,0 +1,18 @@
+id = "t1_04_fm_percussion_poly"
+title = "5-Over-4 Polyrhythmic Metallic FM Percussion"
+description = "3-voice polyrhythmic 5-over-4 metallic FM percussion pattern with per-voice modulation ratios, pitch transients, stereo panning, and echo."
+tier = "tier-1"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.5
+sample_rate = 48000
+target_source = "oracle"
+blind_instruction = true
+tags = [
+    "fm",
+    "polyrhythm",
+    "percussion",
+    "sequencer",
+    "stereo",
+]
+hints = []

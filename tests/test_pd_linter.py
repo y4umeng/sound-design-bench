@@ -24,7 +24,11 @@ def _write_submission(tmp_path: Path, pd_text: str) -> Path:
     return tmp_path
 
 
-def test_all_seed_oracles_and_starter_pass_linter(tmp_path: Path) -> None:
+def test_all_seed_tasks_and_starter_pass_linter(tmp_path: Path) -> None:
+    import shutil
+
+    from sound_design_bench.tasks.schema import load_seed_spec
+
     adapter = PureDataAdapter()
 
     # Starter template
@@ -34,16 +38,38 @@ def test_all_seed_oracles_and_starter_pass_linter(tmp_path: Path) -> None:
     res = adapter.validate_submission(starter_dir)
     assert res.valid, f"Starter template failed: {res.errors}"
 
-    # All 6 seed task oracles
-    oracle_paths = sorted(SEED_DIR.glob("*/oracle.pd"))
-    assert len(oracle_paths) == 6
-    for oracle in oracle_paths:
-        sub = tmp_path / oracle.parent.name
-        sub.mkdir()
-        (sub / "submission.pd").write_text(oracle.read_text(encoding="utf-8"), encoding="utf-8")
-        res = adapter.validate_submission(sub)
-        assert res.valid, f"{oracle.parent.name} oracle failed validation: {res.errors}"
-        assert res.stats["object_count"] > 0
+    # All 50 v2 seed tasks: 25 Tier 1 (Pure Data oracles) + 25 Tier 2 (CC0 real-world audio, no oracle)
+    spec_paths = sorted(SEED_DIR.glob("*/spec.toml"))
+    assert len(spec_paths) == 50
+    t1_count = 0
+    t2_count = 0
+    for spec_path in spec_paths:
+        task_dir = spec_path.parent
+        spec = load_seed_spec(spec_path)
+        assert spec.blind_instruction is True
+        if spec.tier == "tier-1":
+            t1_count += 1
+            assert spec.target_source == "oracle"
+            oracle = task_dir / "oracle.pd"
+            assert oracle.exists(), f"Missing oracle.pd for {spec.id}"
+            sub = tmp_path / spec.id
+            sub.mkdir()
+            (sub / "submission.pd").write_text(oracle.read_text(encoding="utf-8"), encoding="utf-8")
+            if (task_dir / "subpatches").exists():
+                shutil.copytree(task_dir / "subpatches", sub / "subpatches")
+            res = adapter.validate_submission(sub)
+            assert res.valid, f"{spec.id} oracle failed validation: {res.errors}"
+            assert res.stats["object_count"] > 0
+        else:
+            t2_count += 1
+            assert spec.tier == "tier-2"
+            assert spec.target_source == "file"
+            assert not (task_dir / "oracle.pd").exists(), f"Tier 2 task {spec.id} must not have oracle.pd"
+            assert (task_dir / "target.flac").exists(), f"Missing target.flac for {spec.id}"
+            assert spec.source is not None, f"Missing [source] provenance for {spec.id}"
+            assert spec.source.license in {"CC0-1.0", "Public Domain"}
+    assert t1_count == 25
+    assert t2_count == 25
 
 
 @pytest.mark.parametrize(
@@ -125,7 +151,7 @@ def test_inline_array_pcm_smuggling_is_rejected(tmp_path: Path) -> None:
 
 
 def test_message_literal_smuggling_is_rejected(tmp_path: Path) -> None:
-    nums = " ".join(["1"] * 1100)
+    nums = " ".join(["1"] * 2200)
     pd_text = (
         "#N canvas 0 0 450 300 10;\n"
         "#X obj 20 20 inlet;\n"
@@ -139,7 +165,7 @@ def test_message_literal_smuggling_is_rejected(tmp_path: Path) -> None:
 
 
 def test_oversized_patch_is_rejected(tmp_path: Path) -> None:
-    padding = "a" * 70_000
+    padding = "a" * 140_000
     pd_text = (
         "#N canvas 0 0 450 300 10;\n"
         "#X obj 20 20 inlet;\n"

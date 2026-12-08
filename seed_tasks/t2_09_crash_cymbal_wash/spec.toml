@@ -1,0 +1,21 @@
+id = "t2_09_crash_cymbal_wash"
+title = "17-Inch Crash Cymbal Wash"
+description = "Wide stereo 17-inch bronze crash cymbal stick strike with explosive transient splatter, dense metallic inharmonic partials, and long sizzling shimmer decay."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "cymbal", "percussion", "metal", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "stargatedaw/stargate-sample-pack"
+original_file = "stargate-sample-pack/karoryfer/cymbals/crash_BRD_17.wav"
+url = "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/main/stargate-sample-pack/karoryfer/cymbals/crash_BRD_17.wav"
+license = "CC0-1.0"
+author = "Karoryfer Samples (via stargate-sample-pack)"
+trim_start_sec = 0.00
+notes = "17-inch crash cymbal stereo overhead capture."

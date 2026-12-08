@@ -1,0 +1,21 @@
+id = "t2_17_pouring_water"
+title = "Water Pouring Into Glass"
+description = "Real-world stream of water pouring into a filling glass vessel, combining bubbly turbulent splashes with a steadily rising Helmholtz cavity resonance."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["nature", "water", "liquid", "foley", "real-world"]
+hints = []
+
+[source]
+repository = "karolpiczak/ESC-50"
+original_file = "audio/1-50625-A-17.wav"
+url = "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/1-50625-A-17.wav"
+license = "CC0-1.0"
+author = "vibe_crc (Freesound #50625 via ESC-50)"
+trim_start_sec = 0.50
+notes = "ESC-50 pouring_water clip verified [CC0] in upstream LICENSE; trimmed 0.5s."

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "sound-design-bench"
-version = "0.1.0"
+version = "0.2.0"
 description = "Harbor-compatible benchmark evaluating AI coding agents on audio sound design and synthesis reverse engineering."
 readme = "README.md"
 requires-python = ">=3.11"

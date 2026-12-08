@@ -1,0 +1,18 @@
+{
+  "task_id": "t1_23_scifi_railgun_charge",
+  "engine": "puredata",
+  "tier": "tier-1",
+  "difficulty": "hard",
+  "duration_sec": 3.5,
+  "sample_rate": 48000,
+  "target_source": "oracle",
+  "has_oracle": true,
+  "budget": {
+    "max_total_bytes": 131072,
+    "max_objects": 400,
+    "max_array_floats": 512,
+    "max_numeric_literals": 2048,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 12
+  }
+}

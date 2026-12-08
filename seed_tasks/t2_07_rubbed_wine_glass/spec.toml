@@ -1,0 +1,21 @@
+id = "t2_07_rubbed_wine_glass"
+title = "Friction Wine Glass Sustain"
+description = "Stereo wet-finger rubbed crystal wine glass F#4 with crystalline beating doublets, gentle rotational amplitude modulation, and delicate rim friction."
+tier = "tier-2"
+difficulty = "medium"
+engine = "puredata"
+duration_sec = 3.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "glass", "friction", "idiophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Idiophones/Friction Idiophones/Wine Glasses/Sustains/Fast/glass2_F#4_Fast_1_Main.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Friction%20Idiophones/Wine%20Glasses/Sustains/Fast/glass2_F%234_Fast_1_Main.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 9.00
+notes = "3.5s active excerpt starting at 9.0s."

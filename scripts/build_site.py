@@ -26,7 +26,7 @@ import re
 import shutil
 import sys
 import tomllib
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -112,7 +112,9 @@ def load_tasks(root: Path) -> list[dict]:
                 "duration_sec": float(meta.get("duration_sec", spec.get("duration_sec", 0))),
                 "sample_rate": int(meta.get("sample_rate", 48000)),
                 "tags": spec.get("tags", []),
-                "target_source": spec.get("target_source", ""),
+                "target_source": meta.get("target_source", spec.get("target_source", "")),
+                "has_oracle": bool(meta.get("has_oracle", spec.get("target_source") == "oracle")),
+                "source": meta.get("source") or spec.get("source"),
                 "_target_path": target,
             }
         )
@@ -125,11 +127,16 @@ def short_task_name(task_id: str) -> str:
     return m.group(1) if m else task_id
 
 
-def load_runs(root: Path, task_ids: list[str]) -> list[dict]:
+def load_runs(root: Path, tasks: list[dict]) -> list[dict]:
+    task_ids = [t["id"] for t in tasks]
+    t1_ids = [t["id"] for t in tasks if t["tier"] == "tier-1"]
+    t2_ids = [t["id"] for t in tasks if t["tier"] == "tier-2"]
     runs: list[dict] = []
     for summary_path in sorted((root / "results").glob("*/summary.json")):
         run_dir = summary_path.parent
         slug = run_dir.name
+        if slug.startswith("v1_"):
+            continue
         summary = json.loads(summary_path.read_text(encoding="utf-8"))
         model_id = summary.get("model", slug)
         effort = summary.get("reasoning_effort") or summary.get("effort") or ""
@@ -152,8 +159,15 @@ def load_runs(root: Path, task_ids: list[str]) -> list[dict]:
                 "_patch": task_dir / "submission.pd",
             }
 
-        scores = [float(per_task[t]["rewards"].get("reward", 0.0)) if t in per_task else 0.0 for t in task_ids]
-        mean = sum(scores) / len(scores) if scores else 0.0
+        def _mean_for(ids: list[str], task_map: dict[str, dict] = per_task) -> float | None:
+            if not ids:
+                return None
+            vals = [float(task_map[t]["rewards"].get("reward", 0.0)) if t in task_map else 0.0 for t in ids]
+            return sum(vals) / len(vals)
+
+        mean = _mean_for(task_ids) or 0.0
+        t1_mean = _mean_for(t1_ids)
+        t2_mean = _mean_for(t2_ids)
         costs = [v["cost_usd"] for v in per_task.values() if isinstance(v.get("cost_usd"), (int, float))]
         turns = [v["turns"] for v in per_task.values() if isinstance(v.get("turns"), (int, float))]
         runs.append(
@@ -165,10 +179,14 @@ def load_runs(root: Path, task_ids: list[str]) -> list[dict]:
                 "agent": summary.get("agent", ""),
                 "reasoning_effort": effort,
                 "mean_reward": mean,
+                "tier1_mean_reward": t1_mean,
+                "tier2_mean_reward": t2_mean,
                 "reported_mean_reward": summary.get("mean_reward"),
                 "total_cost_usd": summary.get("total_cost_usd", sum(costs) if costs else None),
                 "total_turns": sum(turns) if turns else None,
                 "n_completed": sum(1 for t in task_ids if t in per_task),
+                "n_t1_completed": sum(1 for t in t1_ids if t in per_task),
+                "n_t2_completed": sum(1 for t in t2_ids if t in per_task),
                 "_per_task": per_task,
             }
         )
@@ -186,8 +204,7 @@ def build(out: Path, root: Path = ROOT) -> Path:
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
     tasks = load_tasks(root)
-    task_ids = [t["id"] for t in tasks]
-    runs = load_runs(root, task_ids)
+    runs = load_runs(root, tasks)
 
     data_tasks = []
     for t in tasks:
@@ -214,20 +231,31 @@ def build(out: Path, root: Path = ROOT) -> Path:
                 shutil.copy2(v["_rendered"], out / audio_rel)
             if has_patch:
                 shutil.copy2(v["_patch"], out / patch_rel)
+            subpatches_map: dict[str, str] = {}
+            sub_dir = v["_patch"].parent / "subpatches"
+            if sub_dir.is_dir():
+                for sp in sorted(sub_dir.glob("*.pd")):
+                    sp_rel = f"runs/{r['slug']}/{tid}_subpatches/{sp.name}"
+                    (out / sp_rel).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(sp, out / sp_rel)
+                    subpatches_map[f"subpatches/{sp.name}"] = sp_rel
             results[tid] = {
                 "rewards": v["rewards"],
                 "turns": v["turns"],
                 "cost_usd": v["cost_usd"],
                 "rendered": audio_rel if has_audio else None,
                 "patch": patch_rel if has_patch else None,
+                **({"subpatches": subpatches_map} if subpatches_map else {}),
             }
         data_runs.append({k: v for k, v in r.items() if not k.startswith("_")} | {"results": results})
 
+    v1_archived = (root / "results" / "v1_pilot" / "leaderboard.json").exists()
     data = {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "benchmark": "Sound Design Bench",
-        "version": "v1",
+        "version": "v2",
         "engine": "puredata",
+        "v1_pilot_archived": v1_archived,
         "metrics": METRICS,
         "tasks": data_tasks,
         "runs": data_runs,

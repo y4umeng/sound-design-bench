@@ -1,0 +1,27 @@
+{
+  "task_id": "t2_15_spinning_metal_lid",
+  "engine": "puredata",
+  "tier": "tier-2",
+  "difficulty": "hard",
+  "duration_sec": 3.5,
+  "sample_rate": 48000,
+  "target_source": "file",
+  "has_oracle": false,
+  "budget": {
+    "max_total_bytes": 131072,
+    "max_objects": 400,
+    "max_array_floats": 512,
+    "max_numeric_literals": 2048,
+    "max_array_total_samples": 262144,
+    "max_subpatch_files": 12
+  },
+  "source": {
+    "repository": "stargatedaw/stargate-sample-pack",
+    "original_file": "stargate-sample-pack/fugue-state-audio/found-sounds/lid-swirl.wav",
+    "url": "https://raw.githubusercontent.com/stargatedaw/stargate-sample-pack/main/stargate-sample-pack/fugue-state-audio/found-sounds/lid-swirl.wav",
+    "license": "CC0-1.0",
+    "author": "Fugue State Audio (via stargate-sample-pack)",
+    "trim_start_sec": 0.0,
+    "notes": "Found-sound spinning metal lid."
+  }
+}

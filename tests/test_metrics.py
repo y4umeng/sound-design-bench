@@ -70,7 +70,7 @@ def test_monotonic_degradation_pitch_and_noise() -> None:
 
 
 def test_score_submission_writes_harbor_safe_numeric_reward_json(tmp_path: Path) -> None:
-    seed_oracle = Path(__file__).resolve().parent.parent / "seed_tasks" / "t1_01_subtractive_pluck" / "oracle.pd"
+    seed_oracle = Path(__file__).resolve().parent.parent / "seed_tasks" / "t1_01_fm_epiano_chord" / "oracle.pd"
     sub_dir = tmp_path / "workspace"
     sub_dir.mkdir()
     (sub_dir / "submission.pd").write_text(seed_oracle.read_text(encoding="utf-8"), encoding="utf-8")
@@ -78,11 +78,11 @@ def test_score_submission_writes_harbor_safe_numeric_reward_json(tmp_path: Path)
     ref_wav = tmp_path / "target.wav"
     from sound_design_bench.engines.puredata import PureDataAdapter
 
-    r = PureDataAdapter().render(sub_dir, ref_wav, duration_sec=2.0, sample_rate=SR, subtype="PCM_24")
+    r = PureDataAdapter().render(sub_dir, ref_wav, duration_sec=3.5, sample_rate=SR, subtype="PCM_24")
     assert r.success
 
     out_dir = tmp_path / "verifier_logs"
-    score = score_submission(sub_dir, ref_wav, out_dir, duration_sec=2.0, sample_rate=SR)
+    score = score_submission(sub_dir, ref_wav, out_dir, duration_sec=3.5, sample_rate=SR)
     assert score.reward > 0.98
 
     reward_json = json.loads((out_dir / "reward.json").read_text(encoding="utf-8"))

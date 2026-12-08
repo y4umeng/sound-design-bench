@@ -1,0 +1,21 @@
+id = "t2_04_didgeridoo_drone"
+title = "Didgeridoo Vocalized Phrase"
+description = "Stereo acoustic didgeridoo phrase combining low lip-reed fundamental buzz with rhythmic vocal-tract formant articulations and nasal overtone sweeps."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 4.00
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "didgeridoo", "formant", "aerophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Aerophones/Lip Aerophones/Didgeridoo/Didgeridoo1_Phrase1_Main.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Aerophones/Lip%20Aerophones/Didgeridoo/Didgeridoo1_Phrase1_Main.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 4.00
+notes = "4.0s active phrase excerpt starting at 4.0s."

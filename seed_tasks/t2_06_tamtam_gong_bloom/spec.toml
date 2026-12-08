@@ -1,0 +1,21 @@
+id = "t2_06_tamtam_gong_bloom"
+title = "Orchestral Tam-Tam Gong Bloom"
+description = "Stereo fortississimo orchestral tam-tam strike with deep initial mallet thump followed by nonlinear bronze mode coupling and shimmering broadband wash."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 4.00
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["acoustic", "gong", "percussion", "idiophone", "real-world", "stereo"]
+hints = []
+
+[source]
+repository = "sgossner/VCSL"
+original_file = "Idiophones/Struck Idiophones/Gong 1/gong_fff.wav"
+url = "https://raw.githubusercontent.com/sgossner/VCSL/master/Idiophones/Struck%20Idiophones/Gong%201/gong_fff.wav"
+license = "CC0-1.0"
+author = "Versilian Studios LLC (VCSL)"
+trim_start_sec = 0.00
+notes = "Orchestral gong fff strike."

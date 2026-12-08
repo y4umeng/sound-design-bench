@@ -1,0 +1,21 @@
+id = "t2_13_glass_shatter"
+title = "Glass Shatter & Falling Shards"
+description = "Real-world glass breakage impulse followed by a chaotic cascade of high-frequency tinkling shards bouncing and settling across a hard surface."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 2.50
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["foley", "glass", "shatter", "transient", "real-world"]
+hints = []
+
+[source]
+repository = "karolpiczak/ESC-50"
+original_file = "audio/3-203375-A-39.wav"
+url = "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/3-203375-A-39.wav"
+license = "CC0-1.0"
+author = "C_Rogers (Freesound #203375 via ESC-50)"
+trim_start_sec = 0.00
+notes = "ESC-50 glass_breaking clip verified [CC0] in upstream LICENSE."

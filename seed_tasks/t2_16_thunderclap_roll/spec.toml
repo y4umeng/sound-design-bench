@@ -1,0 +1,21 @@
+id = "t2_16_thunderclap_roll"
+title = "Rolling Thunderstorm Clap"
+description = "Outdoor thunderstorm recording featuring a sharp broadband lightning crack transitioning into deep, undulating sub-bass atmospheric rumble."
+tier = "tier-2"
+difficulty = "hard"
+engine = "puredata"
+duration_sec = 4.00
+sample_rate = 48000
+target_source = "file"
+blind_instruction = true
+tags = ["nature", "weather", "thunder", "ambient", "real-world"]
+hints = []
+
+[source]
+repository = "karolpiczak/ESC-50"
+original_file = "audio/4-161519-A-19.wav"
+url = "https://raw.githubusercontent.com/karolpiczak/ESC-50/master/audio/4-161519-A-19.wav"
+license = "CC0-1.0"
+author = "daveincamas (Freesound #161519 via ESC-50)"
+trim_start_sec = 0.00
+notes = "ESC-50 thunderstorm clip verified [CC0] in upstream LICENSE."
